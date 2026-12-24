@@ -353,7 +353,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 18px 30px}
   </section>
 </main>
 
-<footer>Dữ liệu bám theo Giáo trình chuẩn HSK 4 Tập 1 (Bài 1–10) và Tập 2 (Bài 11–20). Các đoạn hội thoại trong phần Bài đọc là bài luyện tập tự soạn theo chủ đề và từ vựng của bài.</footer>
+<footer>Dữ liệu bám theo Giáo trình chuẩn HSK 4 Tập 1 (Bài 1–10) và Tập 2 (Bài 11–20). Mục HSK 3.0 gồm 496 từ cấp 4 theo đề cương HSK 3.0 (2025) chưa có trong 20 bài; dữ liệu từ: <a href="https://hanzidrill.com/open-data" style="color:inherit">hsk3-vocabulary by Yujay</a>, <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a>, đã bổ sung Hán Việt, nghĩa tiếng Việt và sửa một số ví dụ. Các đoạn hội thoại trong phần Bài đọc là bài luyện tập tự soạn theo chủ đề và từ vựng của bài.</footer>
 
 <script>
 /* ================= DỮ LIỆU ================= */
@@ -3841,6 +3841,620 @@ const LESSONS = [
 const HV={"俩":"lưỡng","印象":"ấn tượng","深":"thâm","熟悉":"thục tất","不仅":"bất cận","性格":"tính cách","开玩笑":"khai ngoạn tiếu","从来":"tòng lai","最好":"tối hảo","共同":"cộng đồng","适合":"thích hợp","幸福":"hạnh phúc","生活":"sinh hoạt","刚":"cương","浪漫":"lãng mạn","够":"cấu","缺点":"khuyết điểm","接受":"tiếp thụ","羡慕":"tiện mộ","爱情":"ái tình","星星":"tinh tinh","即使":"tức sử","加班":"gia ban","亮":"lượng","感动":"cảm động","自然":"tự nhiên","原因":"nguyên nhân","幽默":"u mặc","脾气":"tì khí","互相":"hỗ tương","适应":"thích ứng","交":"giao","平时":"bình thời","逛":"cuống","短信":"đoản tín","正好":"chính hảo","聚会":"tụ hội","联系":"liên hệ","差不多":"sai bất đa","专门":"chuyên môn","毕业":"tất nghiệp","麻烦":"ma phiền","好像":"hảo tượng","重新":"trùng tân","尽管":"tận quản","真正":"chân chính","友谊":"hữu nghị","丰富":"phong phú","无聊":"vô liêu","讨厌":"thảo yếm","却":"khước","周围":"chu vi","交流":"giao lưu","挺":"đĩnh","紧张":"khẩn trương","信心":"tín tâm","能力":"năng lực","招聘":"chiêu sính","提供":"đề cung","负责":"phụ trách","本来":"bản lai","应聘":"ứng sính","材料":"tài liệu","符合":"phù hợp","通知":"thông tri","律师":"luật sư","专业":"chuyên nghiệp","另外":"lánh ngoại","收入":"thu nhập","咱们":"cha môn","安排":"an bài","首先":"thủ tiên","正式":"chính thức","留":"lưu","其次":"kì thứ","诚实":"thành thực","改变":"cải biến","感觉":"cảm giác","判断":"phán đoán","顾客":"cố khách","准时":"chuẩn thời","不管":"bất quản","与":"dữ","约会":"ước hội","提":"đề","以为":"dĩ vi","份":"phần","完全":"hoàn toàn","赚":"trám","调查":"điều tra","原来":"nguyên lai","计划":"kế hoạch","提前":"đề tiền","保证":"bảo chứng","提醒":"đề tỉnh","乱":"loạn","生意":"sinh ý","谈":"đàm","并":"tịnh","积累":"tích lũy","经验":"kinh nghiệm","一切":"nhất thiết","按照":"án chiếu","成功":"thành công","顺利":"thuận lợi","感谢":"cảm tạ","消息":"tiêu tức","按时":"án thời","奖金":"tưởng kim","工资":"công tư","方法":"phương pháp","知识":"tri thức","不得不":"bất đắc bất","甚至":"thậm chí","责任":"trách nhiệm"};
 LESSONS.forEach(l=>l.vocab.forEach(w=>{if(!w.hv&&HV[w.hz])w.hv=HV[w.hz];}));
 
+/* ================= TỪ MỚI HSK 3.0 =================
+   Từ thuộc HSK 4 trong đề cương HSK 3.0 (công bố 11/2025) mà 20 bài giáo trình ở trên chưa có, chia theo chủ đề.
+   id từ 101 để dấu "đã thuộc" không trùng với các bài giáo trình; v3 = số thứ tự phần.
+   Từ, pinyin và phần lớn ví dụ: hsk3-vocabulary by Yujay (hanzidrill.com/open-data), CC BY 4.0. */
+LESSONS.push(
+{
+  id:101, v3:1, title:"家庭与人", pinyin:"Jiātíng yǔ rén", vi:"Gia đình & con người", gram:[], read:[],
+  vocab:[
+    {hz:"背",py:"bēi",hv:"bối",vi:"cõng, đeo trên lưng",pos:"động từ",note:"Đọc <b>bēi</b> = cõng, đeo; đọc <b>bèi</b> = học thuộc lòng (背课文) hoặc cái lưng.",ex:{hz:"爷爷背着小孙子。",py:"Yéye bēizhe xiǎo sūnzi.",vi:"Ông đang cõng cháu trai nhỏ."}},
+    {hz:"答应",py:"dāying",hv:"đáp ứng",vi:"đồng ý, nhận lời",pos:"động từ",ex:{hz:"他答应明天帮我的忙。",py:"Tā dāying míngtiān bāng wǒ de máng.",vi:"Anh ấy nhận lời ngày mai giúp tôi."}},
+    {hz:"父母",py:"fùmǔ",hv:"phụ mẫu",vi:"bố mẹ",pos:"danh từ",ex:{hz:"父母都很关心我的学习。",py:"Fùmǔ dōu hěn guānxīn wǒ de xuéxí.",vi:"Bố mẹ đều rất quan tâm đến việc học của tôi."}},
+    {hz:"父女",py:"fùnǚ",hv:"phụ nữ",vi:"bố và con gái",pos:"danh từ",note:"Đừng nhầm với <b>妇女</b> (fùnǚ, phụ nữ): cùng âm nhưng khác chữ.",ex:{hz:"这对父女长得真像。",py:"Zhè duì fùnǚ zhǎng de zhēn xiàng.",vi:"Hai bố con này giống nhau thật."}},
+    {hz:"父子",py:"fùzǐ",hv:"phụ tử",vi:"bố và con trai",pos:"danh từ",ex:{hz:"这对父子常一起跑步。",py:"Zhè duì fùzǐ cháng yìqǐ pǎobù.",vi:"Hai bố con này thường cùng nhau chạy bộ."}},
+    {hz:"各位",py:"gèwèi",hv:"các vị",vi:"các vị, mọi người (cách xưng hô)",pos:"đại từ",ex:{hz:"各位同学，请安静。",py:"Gèwèi tóngxué, qǐng ānjìng.",vi:"Các bạn học sinh, xin giữ trật tự."}},
+    {hz:"姑娘",py:"gūniang",hv:"cô nương",vi:"cô gái",pos:"danh từ",ex:{hz:"这位姑娘会唱歌。",py:"Zhè wèi gūniang huì chàng gē.",vi:"Cô gái này biết hát."}},
+    {hz:"家庭",py:"jiātíng",hv:"gia đình",vi:"gia đình",pos:"danh từ",ex:{hz:"这是一个幸福的家庭。",py:"Zhè shì yí ge xìngfú de jiātíng.",vi:"Đây là một gia đình hạnh phúc."}},
+    {hz:"家长",py:"jiāzhǎng",hv:"gia trưởng",vi:"phụ huynh",pos:"danh từ",note:"长 đọc <b>zhǎng</b>. Nghĩa thường gặp là “phụ huynh học sinh”, không phải “gia trưởng” trong tiếng Việt.",ex:{hz:"家长常常参加学校的活动。",py:"Jiāzhǎng chángcháng cānjiā xuéxiào de huódòng.",vi:"Phụ huynh thường tham gia các hoạt động của trường."}},
+    {hz:"聚",py:"jù",hv:"tụ",vi:"tụ họp, tụ tập",pos:"động từ",ex:{hz:"大家聚在教室里聊天。",py:"Dàjiā jù zài jiàoshì lǐ liáotiān.",vi:"Mọi người tụ tập trong lớp trò chuyện."}},
+    {hz:"老年",py:"lǎonián",hv:"lão niên",vi:"tuổi già, người cao tuổi",pos:"danh từ",ex:{hz:"老年人要好好锻炼身体。",py:"Lǎonián rén yào hǎohǎo duànliàn shēntǐ.",vi:"Người cao tuổi cần chịu khó rèn luyện thân thể."}},
+    {hz:"零花钱",py:"línghuāqián",hv:"linh hoa tiền",vi:"tiền tiêu vặt",pos:"danh từ",ex:{hz:"妈妈每周给我零花钱。",py:"Māma měi zhōu gěi wǒ línghuāqián.",vi:"Mỗi tuần mẹ cho tôi tiền tiêu vặt."}},
+    {hz:"留下",py:"liúxia",hv:"lưu hạ",vi:"để lại; ở lại",pos:"động từ",ex:{hz:"客人走时留下了礼物。",py:"Kèrén zǒu shí liúxiàle lǐwù.",vi:"Khi ra về, khách để lại một món quà."}},
+    {hz:"母女",py:"mǔnǚ",hv:"mẫu nữ",vi:"mẹ và con gái",pos:"danh từ",ex:{hz:"这对母女长得很像。",py:"Zhè duì mǔnǚ zhǎng de hěn xiàng.",vi:"Hai mẹ con này trông rất giống nhau."}},
+    {hz:"母子",py:"mǔzǐ",hv:"mẫu tử",vi:"mẹ và con trai",pos:"danh từ",ex:{hz:"这对母子常一起散步。",py:"Zhè duì mǔzǐ cháng yìqǐ sànbù.",vi:"Hai mẹ con này thường cùng nhau đi dạo."}},
+    {hz:"男士",py:"nánshì",hv:"nam sĩ",vi:"quý ông, người đàn ông (lịch sự)",pos:"danh từ",ex:{hz:"这位男士是做什么工作的？",py:"Zhè wèi nánshì shì zuò shénme gōngzuò de?",vi:"Người đàn ông này làm công việc gì?"}},
+    {hz:"男性",py:"nánxìng",hv:"nam tính",vi:"nam giới",pos:"danh từ",ex:{hz:"这项运动男性也可以参加。",py:"Zhè xiàng yùndòng nánxìng yě kěyǐ cānjiā.",vi:"Nam giới cũng có thể tham gia môn thể thao này."}},
+    {hz:"女性",py:"nǚxìng",hv:"nữ tính",vi:"nữ giới, phụ nữ",pos:"danh từ",ex:{hz:"这项工作女性也可以做。",py:"Zhè xiàng gōngzuò nǚxìng yě kěyǐ zuò.",vi:"Phụ nữ cũng có thể làm công việc này."}},
+    {hz:"陪",py:"péi",hv:"bồi",vi:"đi cùng, ở bên",pos:"động từ",ex:{hz:"我陪妈妈去医院。",py:"Wǒ péi māma qù yīyuàn.",vi:"Tôi đưa mẹ đi bệnh viện."}},
+    {hz:"青年",py:"qīngnián",hv:"thanh niên",vi:"thanh niên",pos:"danh từ",ex:{hz:"青年人要多学习。",py:"Qīngnián rén yào duō xuéxí.",vi:"Thanh niên cần học tập nhiều."}},
+    {hz:"人生",py:"rénshēng",hv:"nhân sinh",vi:"đời người, cuộc đời",pos:"danh từ",ex:{hz:"人生很短，要好好生活。",py:"Rénshēng hěn duǎn, yào hǎohǎo shēnghuó.",vi:"Đời người rất ngắn, phải sống cho tốt."}},
+    {hz:"少年",py:"shàonián",hv:"thiếu niên",vi:"thiếu niên",pos:"danh từ",note:"少 ở đây đọc <b>shào</b> (trẻ), không đọc shǎo.",ex:{hz:"这个少年很爱打篮球。",py:"Zhège shàonián hěn ài dǎ lánqiú.",vi:"Cậu thiếu niên này rất mê chơi bóng rổ."}},
+    {hz:"生",py:"shēng",hv:"sinh",vi:"sinh, đẻ; mọc",pos:"động từ",ex:{hz:"奶奶生了三个孩子。",py:"Nǎinai shēngle sān ge háizi.",vi:"Bà đã sinh ba người con."}},
+    {hz:"孙女",py:"sūnnǚ",hv:"tôn nữ",vi:"cháu gái (con của con trai)",pos:"danh từ",ex:{hz:"他的孙女今年五岁。",py:"Tā de sūnnǚ jīnnián wǔ suì.",vi:"Cháu gái của ông ấy năm nay năm tuổi."}},
+    {hz:"童年",py:"tóngnián",hv:"đồng niên",vi:"tuổi thơ",pos:"danh từ",ex:{hz:"他的童年是在中国过的。",py:"Tā de tóngnián shì zài Zhōngguó guò de.",vi:"Tuổi thơ của anh ấy trải qua ở Trung Quốc."}},
+    {hz:"晚安",py:"wǎn’ān",hv:"vãn an",vi:"chúc ngủ ngon",pos:"động từ",ex:{hz:"妈妈跟孩子说晚安。",py:"Māma gēn háizi shuō wǎn'ān.",vi:"Mẹ chúc con ngủ ngon."}},
+    {hz:"兄弟",py:"xiōngdì",hv:"huynh đệ",vi:"anh em trai",pos:"danh từ",ex:{hz:"他们兄弟俩都学汉语。",py:"Tāmen xiōngdì liǎ dōu xué Hànyǔ.",vi:"Hai anh em họ đều học tiếng Trung."}},
+    {hz:"约",py:"yuē",hv:"ước",vi:"hẹn; khoảng chừng",pos:"động từ / phó từ",ex:{hz:"我们约在车站见面。",py:"Wǒmen yuē zài chēzhàn jiànmiàn.",vi:"Chúng tôi hẹn gặp nhau ở nhà ga."}},
+    {hz:"中年",py:"zhōngnián",hv:"trung niên",vi:"trung niên",pos:"danh từ",ex:{hz:"他四十岁，正是中年。",py:"Tā sìshí suì, zhèngshì zhōngnián.",vi:"Anh ấy bốn mươi tuổi, đang ở tuổi trung niên."}}
+  ]
+},
+{
+  id:102, v3:2, title:"心情与性格", pinyin:"Xīnqíng yǔ xìnggé", vi:"Cảm xúc & tính cách", gram:[], read:[],
+  vocab:[
+    {hz:"啊",py:"ā",hv:"a",vi:"a, à (thán từ: chợt hiểu, ngạc nhiên)",pos:"thán từ",ex:{hz:"啊！原来是这样。",py:"Ā! Yuánlái shì zhèyàng.",vi:"A! Thì ra là vậy."}},
+    {hz:"爱心",py:"àixīn",hv:"ái tâm",vi:"lòng yêu thương, tấm lòng nhân ái",pos:"danh từ",ex:{hz:"他很有爱心，常帮助别人。",py:"Tā hěn yǒu àixīn, cháng bāngzhù biérén.",vi:"Anh ấy rất giàu lòng yêu thương, thường giúp đỡ người khác."}},
+    {hz:"不满",py:"bùmǎn",hv:"bất mãn",vi:"bất mãn, không hài lòng",pos:"tính từ",ex:{hz:"他对这个结果很不满。",py:"Tā duì zhège jiéguǒ hěn bùmǎn.",vi:"Anh ấy rất không hài lòng với kết quả này."}},
+    {hz:"烦",py:"fán",hv:"phiền",vi:"phiền, bực mình",pos:"tính từ / động từ",ex:{hz:"这件事让他很烦。",py:"Zhè jiàn shì ràng tā hěn fán.",vi:"Chuyện này làm anh ấy rất bực mình."}},
+    {hz:"感",py:"gǎn",hv:"cảm",vi:"(hậu tố) cảm giác, cảm",pos:"hậu tố",ex:{hz:"住在那里有一种安全感。",py:"Zhù zài nàlǐ yǒu yì zhǒng ānquángǎn.",vi:"Sống ở đó có cảm giác an toàn."}},
+    {hz:"感人",py:"gǎnrén",hv:"cảm nhân",vi:"cảm động",pos:"tính từ",ex:{hz:"这个故事很感人。",py:"Zhège gùshi hěn gǎnrén.",vi:"Câu chuyện này rất cảm động."}},
+    {hz:"感受",py:"gǎnshòu",hv:"cảm thụ",vi:"cảm nhận",pos:"động từ / danh từ",ex:{hz:"旅行给了他很多感受。",py:"Lǚxíng gěile tā hěn duō gǎnshòu.",vi:"Chuyến du lịch cho anh ấy rất nhiều cảm nhận."}},
+    {hz:"好笑",py:"hǎoxiào",hv:"hảo tiếu",vi:"buồn cười",pos:"tính từ",ex:{hz:"这个故事很好笑。",py:"Zhège gùshi hěn hǎoxiào.",vi:"Câu chuyện này rất buồn cười."}},
+    {hz:"客气",py:"kèqi",hv:"khách khí",vi:"khách sáo, lịch sự",pos:"tính từ / động từ",ex:{hz:"他对客人很客气。",py:"Tā duì kèrén hěn kèqi.",vi:"Anh ấy rất lịch sự với khách."}},
+    {hz:"美好",py:"měihǎo",hv:"mỹ hảo",vi:"tốt đẹp",pos:"tính từ",ex:{hz:"每个人都有美好的梦想。",py:"Měi ge rén dōu yǒu měihǎo de mèngxiǎng.",vi:"Ai cũng có ước mơ tốt đẹp."}},
+    {hz:"梦想",py:"mèngxiǎng",hv:"mộng tưởng",vi:"ước mơ; mơ ước",pos:"động từ / danh từ",ex:{hz:"他的梦想是当一名老师。",py:"Tā de mèngxiǎng shì dāng yì míng lǎoshī.",vi:"Ước mơ của anh ấy là làm giáo viên."}},
+    {hz:"难忘",py:"nánwàng",hv:"nan vong",vi:"khó quên",pos:"động từ",ex:{hz:"这是难忘的一天。",py:"Zhè shì nánwàng de yì tiān.",vi:"Đây là một ngày khó quên."}},
+    {hz:"内心",py:"nèixīn",hv:"nội tâm",vi:"nội tâm, trong lòng",pos:"danh từ",ex:{hz:"他的内心很安静。",py:"Tā de nèixīn hěn ānjìng.",vi:"Trong lòng anh ấy rất bình yên."}},
+    {hz:"嗯",py:"ǹg",hv:"ân",vi:"ừ, vâng (thán từ đồng ý)",pos:"thán từ",ex:{hz:"嗯，好的，我知道了。",py:"Ǹg, hǎo de, wǒ zhīdào le.",vi:"Ừ, được rồi, tôi biết rồi."}},
+    {hz:"气",py:"qì",hv:"khí",vi:"tức giận, chọc tức; hơi, khí",pos:"danh từ / động từ",ex:{hz:"他气得说不出话来。",py:"Tā qì de shuō bu chū huà lái.",vi:"Anh ấy tức đến mức không nói nên lời."}},
+    {hz:"细心",py:"xìxīn",hv:"tế tâm",vi:"cẩn thận, chu đáo",pos:"tính từ",ex:{hz:"她是个很细心的护士。",py:"Tā shì ge hěn xìxīn de hùshi.",vi:"Cô ấy là một y tá rất chu đáo."}},
+    {hz:"心",py:"xīn",hv:"tâm",vi:"tim; lòng, tâm",pos:"danh từ",ex:{hz:"我的心跳得很快。",py:"Wǒ de xīn tiào de hěn kuài.",vi:"Tim tôi đập rất nhanh."}},
+    {hz:"友情",py:"yǒuqíng",hv:"hữu tình",vi:"tình bạn",pos:"danh từ",ex:{hz:"他们之间的友情很深。",py:"Tāmen zhījiān de yǒuqíng hěn shēn.",vi:"Tình bạn giữa họ rất sâu đậm."}},
+    {hz:"祝",py:"zhù",hv:"chúc",vi:"chúc",pos:"động từ",ex:{hz:"祝你生日快乐！",py:"Zhù nǐ shēngrì kuàilè!",vi:"Chúc bạn sinh nhật vui vẻ!"}}
+  ]
+},
+{
+  id:103, v3:3, title:"日常生活", pinyin:"Rìcháng shēnghuó", vi:"Sinh hoạt hằng ngày", gram:[], read:[],
+  vocab:[
+    {hz:"窗",py:"chuāng",hv:"song",vi:"cửa sổ",pos:"danh từ",ex:{hz:"教室的窗很干净。",py:"Jiàoshì de chuāng hěn gānjìng.",vi:"Cửa sổ lớp học rất sạch."}},
+    {hz:"待",py:"dāi",hv:"đãi",vi:"ở lại, ở",pos:"động từ",note:"Đọc <b>dāi</b> = ở lại (cũng viết 呆); đọc <b>dài</b> trong 等待, 对待.",ex:{hz:"他在家待了一天。",py:"Tā zài jiā dāile yì tiān.",vi:"Anh ấy ở nhà cả một ngày."}},
+    {hz:"点头",py:"diǎntóu",hv:"điểm đầu",vi:"gật đầu",pos:"động từ",note:"Từ ly hợp: 点<b>了点</b>头, 点<b>一下</b>头.",ex:{hz:"他听懂了，点了点头。",py:"Tā tīngdǒng le, diǎnle diǎn tóu.",vi:"Anh ấy nghe hiểu rồi, gật gật đầu."}},
+    {hz:"干活儿",py:"gànhuór",hv:"cán hoạt nhi",vi:"làm việc (chân tay)",pos:"động từ",ex:{hz:"他上午在院子里干活儿。",py:"Tā shàngwǔ zài yuànzi lǐ gànhuór.",vi:"Buổi sáng anh ấy làm việc trong sân."}},
+    {hz:"镜子",py:"jìngzi",hv:"kính tử",vi:"cái gương",pos:"danh từ",ex:{hz:"镜子里有一个人。",py:"Jìngzi lǐ yǒu yí ge rén.",vi:"Trong gương có một người."}},
+    {hz:"垃圾",py:"lājī",hv:"lạp sáp",vi:"rác",pos:"danh từ",ex:{hz:"请把垃圾扔出去。",py:"Qǐng bǎ lājī rēng chūqù.",vi:"Hãy vứt rác ra ngoài."}},
+    {hz:"平常",py:"píngcháng",hv:"bình thường",vi:"ngày thường, thường ngày",pos:"tính từ / danh từ",ex:{hz:"他平常六点起床。",py:"Tā píngcháng liù diǎn qǐchuáng.",vi:"Ngày thường anh ấy sáu giờ dậy."}},
+    {hz:"日常",py:"rìcháng",hv:"nhật thường",vi:"hằng ngày, thường nhật",pos:"tính từ",ex:{hz:"这是我的日常生活。",py:"Zhè shì wǒ de rìcháng shēnghuó.",vi:"Đây là cuộc sống hằng ngày của tôi."}},
+    {hz:"日子",py:"rìzi",hv:"nhật tử",vi:"ngày; cuộc sống",pos:"danh từ",ex:{hz:"他的日子过得很快乐。",py:"Tā de rìzi guò de hěn kuàilè.",vi:"Cuộc sống của anh ấy rất vui vẻ."}},
+    {hz:"塑料",py:"sùliào",hv:"tố liệu",vi:"nhựa (chất dẻo)",pos:"danh từ",ex:{hz:"这种塑料很便宜。",py:"Zhè zhǒng sùliào hěn piányi.",vi:"Loại nhựa này rất rẻ."}},
+    {hz:"抬头",py:"táitóu",hv:"đài đầu",vi:"ngẩng đầu",pos:"động từ",ex:{hz:"走路的时候要抬头。",py:"Zǒulù de shíhou yào táitóu.",vi:"Khi đi bộ phải ngẩng đầu lên."}},
+    {hz:"桶",py:"tǒng",hv:"dũng",vi:"thùng, xô",pos:"danh từ",ex:{hz:"桶里装满了水。",py:"Tǒng lǐ zhuāngmǎnle shuǐ.",vi:"Trong thùng đựng đầy nước."}},
+    {hz:"外出",py:"wàichū",hv:"ngoại xuất",vi:"ra ngoài",pos:"động từ",ex:{hz:"外出的时候要带上手机。",py:"Wàichū de shíhou yào dài shàng shǒujī.",vi:"Khi ra ngoài phải mang theo điện thoại."}},
+    {hz:"修",py:"xiū",hv:"tu",vi:"sửa, sửa chữa",pos:"động từ",ex:{hz:"师傅把车修好了。",py:"Shīfu bǎ chē xiūhǎo le.",vi:"Bác thợ đã sửa xong xe rồi."}},
+    {hz:"夜晚",py:"yèwǎn",hv:"dạ vãn",vi:"ban đêm, buổi tối",pos:"danh từ",ex:{hz:"城市的夜晚很热闹。",py:"Chéngshì de yèwǎn hěn rènao.",vi:"Ban đêm ở thành phố rất nhộn nhịp."}},
+    {hz:"院子",py:"yuànzi",hv:"viện tử",vi:"sân (nhà)",pos:"danh từ",ex:{hz:"院子里种了两棵树。",py:"Yuànzi lǐ zhòngle liǎng kē shù.",vi:"Trong sân trồng hai cái cây."}},
+    {hz:"着火",py:"zháohuǒ",hv:"trước hỏa",vi:"bốc cháy, cháy",pos:"động từ",ex:{hz:"厨房着火了，快去叫人。",py:"Chúfáng zháohuǒ le, kuài qù jiào rén.",vi:"Bếp cháy rồi, mau đi gọi người."}},
+    {hz:"纸巾",py:"zhǐjīn",hv:"chỉ cân",vi:"khăn giấy",pos:"danh từ",ex:{hz:"请给我一张纸巾。",py:"Qǐng gěi wǒ yì zhāng zhǐjīn.",vi:"Cho tôi một tờ khăn giấy."}},
+    {hz:"做梦",py:"zuòmèng",hv:"tố mộng",vi:"nằm mơ",pos:"động từ",ex:{hz:"他晚上经常做梦。",py:"Tā wǎnshang jīngcháng zuòmèng.",vi:"Buổi tối anh ấy thường nằm mơ."}}
+  ]
+},
+{
+  id:104, v3:4, title:"饮食", pinyin:"Yǐnshí", vi:"Ăn uống", gram:[], read:[],
+  vocab:[
+    {hz:"白酒",py:"báijiǔ",hv:"bạch tửu",vi:"rượu trắng",pos:"danh từ",ex:{hz:"爸爸喜欢喝白酒。",py:"Bàba xǐhuan hē báijiǔ.",vi:"Bố thích uống rượu trắng."}},
+    {hz:"茶叶",py:"cháyè",hv:"trà diệp",vi:"trà (lá trà)",pos:"danh từ",ex:{hz:"我想买一些中国茶叶。",py:"Wǒ xiǎng mǎi yìxiē Zhōngguó cháyè.",vi:"Tôi muốn mua một ít trà Trung Quốc."}},
+    {hz:"厨师",py:"chúshī",hv:"trù sư",vi:"đầu bếp",pos:"danh từ",ex:{hz:"这家饭馆的厨师很有名。",py:"Zhè jiā fànguǎn de chúshī hěn yǒumíng.",vi:"Đầu bếp của quán ăn này rất nổi tiếng."}},
+    {hz:"加上",py:"jiāshàng",hv:"gia thượng",vi:"thêm vào; cộng thêm",pos:"liên từ",ex:{hz:"加上糖，牛奶更好喝。",py:"Jiāshàng táng, niúnǎi gèng hǎohē.",vi:"Thêm đường vào, sữa sẽ ngon hơn."}},
+    {hz:"结账",py:"jiézhàng",hv:"kết trướng",vi:"thanh toán, tính tiền",pos:"động từ",ex:{hz:"我们吃完饭就结账。",py:"Wǒmen chī wán fàn jiù jiézhàng.",vi:"Chúng tôi ăn xong thì thanh toán."}},
+    {hz:"聚餐",py:"jùcān",hv:"tụ xan",vi:"liên hoan, ăn uống cùng nhau",pos:"động từ",ex:{hz:"周五同事们在饭店聚餐。",py:"Zhōuwǔ tóngshìmen zài fàndiàn jùcān.",vi:"Thứ Sáu các đồng nghiệp liên hoan ở nhà hàng."}},
+    {hz:"烤",py:"kǎo",hv:"khảo",vi:"nướng, quay",pos:"động từ",ex:{hz:"妈妈烤了一个蛋糕。",py:"Māma kǎole yí ge dàngāo.",vi:"Mẹ nướng một chiếc bánh ngọt."}},
+    {hz:"快餐",py:"kuàicān",hv:"khoái xan",vi:"đồ ăn nhanh",pos:"danh từ",ex:{hz:"中午他吃了快餐。",py:"Zhōngwǔ tā chīle kuàicān.",vi:"Buổi trưa anh ấy ăn đồ ăn nhanh."}},
+    {hz:"凉",py:"liáng",hv:"lương",vi:"mát, nguội",pos:"tính từ",note:"Động từ “để cho nguội” đọc <b>liàng</b>: 把茶凉一下.",ex:{hz:"天气凉了，多穿点儿衣服。",py:"Tiānqì liáng le, duō chuān diǎnr yīfu.",vi:"Trời mát (se lạnh) rồi, mặc thêm áo vào."}},
+    {hz:"零食",py:"língshí",hv:"linh thực",vi:"đồ ăn vặt",pos:"danh từ",ex:{hz:"零食不能吃得太多。",py:"Língshí bù néng chī de tài duō.",vi:"Không nên ăn quá nhiều đồ ăn vặt."}},
+    {hz:"馒头",py:"mántou",hv:"man đầu",vi:"màn thầu (bánh bao không nhân)",pos:"danh từ",ex:{hz:"早饭我吃了两个馒头。",py:"Zǎofàn wǒ chīle liǎng ge mántou.",vi:"Bữa sáng tôi ăn hai cái màn thầu."}},
+    {hz:"美食",py:"měishí",hv:"mỹ thực",vi:"món ngon, ẩm thực",pos:"danh từ",ex:{hz:"这家饭馆有很多美食。",py:"Zhè jiā fànguǎn yǒu hěn duō měishí.",vi:"Quán ăn này có rất nhiều món ngon."}},
+    {hz:"片",py:"piàn",hv:"phiến",vi:"(lượng từ) lát, viên, mảnh",pos:"danh từ / lượng từ",ex:{hz:"盘子里有两片面包。",py:"Pánzi lǐ yǒu liǎng piàn miànbāo.",vi:"Trong đĩa có hai lát bánh mì."}},
+    {hz:"葡萄酒",py:"pútaojiǔ",hv:"bồ đào tửu",vi:"rượu vang",pos:"danh từ",ex:{hz:"这个地区的葡萄酒很有名。",py:"Zhège dìqū de pútaojiǔ hěn yǒumíng.",vi:"Rượu vang của vùng này rất nổi tiếng."}},
+    {hz:"汽水",py:"qìshuǐ",hv:"khí thủy",vi:"nước ngọt có ga",pos:"danh từ",ex:{hz:"孩子们喜欢喝汽水。",py:"Háizimen xǐhuan hē qìshuǐ.",vi:"Bọn trẻ thích uống nước ngọt có ga."}},
+    {hz:"少量",py:"shǎoliàng",hv:"thiểu lượng",vi:"lượng nhỏ, một ít",pos:"tính từ",ex:{hz:"汤里放少量的盐。",py:"Tāng lǐ fàng shǎoliàng de yán.",vi:"Cho một ít muối vào canh."}},
+    {hz:"生",py:"shēng",hv:"sinh",vi:"sống (chưa chín); lạ",pos:"tính từ / phó từ",note:"Trái nghĩa: <b>熟</b> (chín).",ex:{hz:"这块肉还是生的，不能吃。",py:"Zhè kuài ròu háishi shēng de, bù néng chī.",vi:"Miếng thịt này vẫn còn sống, không ăn được."}},
+    {hz:"食品",py:"shípǐn",hv:"thực phẩm",vi:"thực phẩm",pos:"danh từ",ex:{hz:"超市里卖各种食品。",py:"Chāoshì lǐ mài gèzhǒng shípǐn.",vi:"Siêu thị bán đủ loại thực phẩm."}},
+    {hz:"食堂",py:"shítáng",hv:"thực đường",vi:"nhà ăn, căng tin",pos:"danh từ",ex:{hz:"中午我们在食堂吃饭。",py:"Zhōngwǔ wǒmen zài shítáng chīfàn.",vi:"Buổi trưa chúng tôi ăn ở nhà ăn."}},
+    {hz:"食物",py:"shíwù",hv:"thực vật",vi:"đồ ăn, thức ăn",pos:"danh từ",note:"Hán Việt “thực vật” nhưng nghĩa là <b>thức ăn</b>. Cây cối (thực vật) là <b>植物</b> (zhíwù).",ex:{hz:"他买了很多新鲜的食物。",py:"Tā mǎile hěn duō xīnxiān de shíwù.",vi:"Anh ấy mua rất nhiều đồ ăn tươi."}},
+    {hz:"熟",py:"shú / shóu",hv:"thục",vi:"chín; quen thuộc",pos:"tính từ",ex:{hz:"鸡蛋熟了，可以吃。",py:"Jīdàn shú le, kěyǐ chī.",vi:"Trứng gà chín rồi, ăn được rồi."}},
+    {hz:"酸奶",py:"suānnǎi",hv:"toan nãi",vi:"sữa chua",pos:"danh từ",ex:{hz:"早餐我喜欢喝酸奶。",py:"Zǎocān wǒ xǐhuan hē suānnǎi.",vi:"Bữa sáng tôi thích uống sữa chua."}},
+    {hz:"晚餐",py:"wǎncān",hv:"vãn xan",vi:"bữa tối",pos:"danh từ",ex:{hz:"今天的晚餐有鱼有肉。",py:"Jīntiān de wǎncān yǒu yú yǒu ròu.",vi:"Bữa tối hôm nay có cá có thịt."}},
+    {hz:"味",py:"wèi",hv:"vị",vi:"mùi, vị",pos:"danh từ",ex:{hz:"房间里有一种怪味。",py:"Fángjiān li yǒu yì zhǒng guàiwèi.",vi:"Trong phòng có một mùi lạ."}},
+    {hz:"午餐",py:"wǔcān",hv:"ngọ xan",vi:"bữa trưa",pos:"danh từ",ex:{hz:"公司的午餐很便宜。",py:"Gōngsī de wǔcān hěn piányi.",vi:"Bữa trưa ở công ty rất rẻ."}},
+    {hz:"鲜",py:"xiān",hv:"tiên",vi:"tươi, ngon ngọt",pos:"tính từ",ex:{hz:"这个鱼汤很鲜。",py:"Zhège yútāng hěn xiān.",vi:"Món canh cá này rất tươi ngon."}},
+    {hz:"油",py:"yóu",hv:"du",vi:"dầu, mỡ",pos:"danh từ",ex:{hz:"做鱼的时候要放油。",py:"Zuò yú de shíhou yào fàng yóu.",vi:"Khi nấu cá phải cho dầu."}},
+    {hz:"早餐",py:"zǎocān",hv:"tảo xan",vi:"bữa sáng",pos:"danh từ",ex:{hz:"早餐要吃得健康。",py:"Zǎocān yào chī de jiànkāng.",vi:"Bữa sáng phải ăn cho lành mạnh."}},
+    {hz:"中餐",py:"zhōngcān",hv:"trung xan",vi:"món ăn Trung Quốc",pos:"danh từ",ex:{hz:"我喜欢吃中餐。",py:"Wǒ xǐhuan chī zhōngcān.",vi:"Tôi thích ăn món Trung Quốc."}}
+  ]
+},
+{
+  id:105, v3:5, title:"购物与花钱", pinyin:"Gòuwù yǔ huā qián", vi:"Mua sắm & chi tiêu", gram:[], read:[],
+  vocab:[
+    {hz:"办理",py:"bànlǐ",hv:"biện lý",vi:"làm (thủ tục), giải quyết",pos:"động từ",ex:{hz:"我在银行办理银行卡。",py:"Wǒ zài yínháng bànlǐ yínhángkǎ.",vi:"Tôi làm thẻ ngân hàng ở ngân hàng."}},
+    {hz:"表",py:"biǎo",hv:"biểu",vi:"đồng hồ (đeo tay); bảng, biểu",pos:"danh từ / động từ",ex:{hz:"他送我一块新的表。",py:"Tā sòng wǒ yí kuài xīn de biǎo.",vi:"Anh ấy tặng tôi một chiếc đồng hồ mới."}},
+    {hz:"出租",py:"chūzū",hv:"xuất tô",vi:"cho thuê",pos:"động từ",ex:{hz:"他把房子出租了。",py:"Tā bǎ fángzi chūzū le.",vi:"Anh ấy đã cho thuê căn nhà rồi."}},
+    {hz:"袋子",py:"dàizi",hv:"đại tử",vi:"cái túi",pos:"danh từ",ex:{hz:"袋子里有两个苹果。",py:"Dàizi lǐ yǒu liǎng ge píngguǒ.",vi:"Trong túi có hai quả táo."}},
+    {hz:"低价",py:"dījià",hv:"đê giá",vi:"giá thấp, giá rẻ",pos:"danh từ",ex:{hz:"这家商店卖低价商品。",py:"Zhè jiā shāngdiàn mài dījià shāngpǐn.",vi:"Cửa hàng này bán hàng giá rẻ."}},
+    {hz:"房租",py:"fángzū",hv:"phòng tô",vi:"tiền thuê nhà",pos:"danh từ",ex:{hz:"这个房子的房租太贵。",py:"Zhège fángzi de fángzū tài guì.",vi:"Tiền thuê căn nhà này quá đắt."}},
+    {hz:"费",py:"fèi",hv:"phí",vi:"phí, tiền (điện, nước…); tốn",pos:"danh từ / động từ",ex:{hz:"这个月的电话费很多。",py:"Zhège yuè de diànhuàfèi hěn duō.",vi:"Tháng này tiền điện thoại rất nhiều."}},
+    {hz:"费用",py:"fèiyong",hv:"phí dụng",vi:"chi phí",pos:"danh từ",ex:{hz:"旅游的费用不太高。",py:"Lǚyóu de fèiyong bú tài gāo.",vi:"Chi phí du lịch không cao lắm."}},
+    {hz:"付",py:"fù",hv:"phó",vi:"trả (tiền)",pos:"động từ",ex:{hz:"请到前台付钱。",py:"Qǐng dào qiántái fù qián.",vi:"Mời ra quầy lễ tân trả tiền."}},
+    {hz:"高价",py:"gāojià",hv:"cao giá",vi:"giá cao",pos:"danh từ",ex:{hz:"他高价买了这幅画。",py:"Tā gāojià mǎile zhè fú huà.",vi:"Anh ấy mua bức tranh này với giá cao."}},
+    {hz:"购买",py:"gòumǎi",hv:"cấu mãi",vi:"mua (trang trọng)",pos:"động từ",ex:{hz:"请到网上购买这本书。",py:"Qǐng dào wǎngshang gòumǎi zhè běn shū.",vi:"Vui lòng lên mạng mua cuốn sách này."}},
+    {hz:"会员",py:"huìyuán",hv:"hội viên",vi:"hội viên, thành viên",pos:"danh từ",ex:{hz:"我是这家商店的会员。",py:"Wǒ shì zhè jiā shāngdiàn de huìyuán.",vi:"Tôi là hội viên của cửa hàng này."}},
+    {hz:"价钱",py:"jiàqián",hv:"giá tiền",vi:"giá cả, giá tiền",pos:"danh từ",ex:{hz:"这里的水果价钱很便宜。",py:"Zhèlǐ de shuǐguǒ jiàqián hěn piányi.",vi:"Trái cây ở đây giá rất rẻ."}},
+    {hz:"降价",py:"jiàngjià",hv:"giáng giá",vi:"giảm giá",pos:"động từ",ex:{hz:"这家商店的商品降价了。",py:"Zhè jiā shāngdiàn de shāngpǐn jiàngjià le.",vi:"Hàng hóa của cửa hàng này đã giảm giá."}},
+    {hz:"快递",py:"kuàidì",hv:"khoái đệ",vi:"chuyển phát nhanh; hàng chuyển phát",pos:"danh từ",ex:{hz:"网上买的书快递到了。",py:"Wǎngshang mǎi de shū kuàidì dào le.",vi:"Sách mua trên mạng đã được giao đến rồi."}},
+    {hz:"毛衣",py:"máoyī",hv:"mao y",vi:"áo len",pos:"danh từ",ex:{hz:"天冷了，穿上毛衣。",py:"Tiān lěng le, chuān shàng máoyī.",vi:"Trời lạnh rồi, mặc áo len vào đi."}},
+    {hz:"帽子",py:"màozi",hv:"mạo tử",vi:"mũ, nón",pos:"danh từ",ex:{hz:"天冷了，请戴上帽子。",py:"Tiān lěng le, qǐng dài shàng màozi.",vi:"Trời lạnh rồi, hãy đội mũ vào."}},
+    {hz:"牌子",py:"páizi",hv:"bài tử",vi:"thương hiệu; biển",pos:"danh từ",ex:{hz:"我喜欢这个牌子的鞋。",py:"Wǒ xǐhuan zhège páizi de xié.",vi:"Tôi thích giày của thương hiệu này."}},
+    {hz:"皮鞋",py:"píxié",hv:"bì hài",vi:"giày da",pos:"danh từ",ex:{hz:"上班的时候要穿皮鞋。",py:"Shàngbān de shíhou yào chuān píxié.",vi:"Khi đi làm phải đi giày da."}},
+    {hz:"商品",py:"shāngpǐn",hv:"thương phẩm",vi:"hàng hóa, sản phẩm",pos:"danh từ",ex:{hz:"这个商店的商品很多。",py:"Zhège shāngdiàn de shāngpǐn hěn duō.",vi:"Hàng hóa của cửa hàng này rất nhiều."}},
+    {hz:"身",py:"shēn",hv:"thân",vi:"(lượng từ) bộ (quần áo); thân mình",pos:"danh từ / lượng từ",ex:{hz:"他买了一身新衣服。",py:"Tā mǎile yì shēn xīn yīfu.",vi:"Anh ấy đã mua một bộ quần áo mới."}},
+    {hz:"市场",py:"shìchǎng",hv:"thị trường",vi:"chợ; thị trường",pos:"danh từ",ex:{hz:"市场里有各种水果。",py:"Shìchǎng lǐ yǒu gèzhǒng shuǐguǒ.",vi:"Trong chợ có đủ loại trái cây."}},
+    {hz:"收费",py:"shōufèi",hv:"thu phí",vi:"thu phí",pos:"động từ",ex:{hz:"这个公园不收费。",py:"Zhège gōngyuán bù shōufèi.",vi:"Công viên này không thu phí."}},
+    {hz:"外套",py:"wàitào",hv:"ngoại sáo",vi:"áo khoác",pos:"danh từ",ex:{hz:"天冷了，穿上外套。",py:"Tiān lěng le, chuān shàng wàitào.",vi:"Trời lạnh rồi, mặc áo khoác vào."}},
+    {hz:"网购",py:"wǎnggòu",hv:"võng cấu",vi:"mua sắm trực tuyến",pos:"động từ",ex:{hz:"网购的缺点是看不见商品。",py:"Wǎnggòu de quēdiǎn shì kàn bú jiàn shāngpǐn.",vi:"Nhược điểm của mua hàng qua mạng là không nhìn thấy hàng."}},
+    {hz:"支付",py:"zhīfù",hv:"chi phó",vi:"thanh toán, chi trả",pos:"động từ",ex:{hz:"可以用手机支付。",py:"Kěyǐ yòng shǒujī zhīfù.",vi:"Có thể thanh toán bằng điện thoại."}},
+    {hz:"值",py:"zhí",hv:"trị",vi:"đáng, đáng giá",pos:"động từ / tính từ",ex:{hz:"这本书很值，内容很好。",py:"Zhè běn shū hěn zhí, nèiróng hěn hǎo.",vi:"Cuốn sách này rất đáng tiền, nội dung rất hay."}}
+  ]
+},
+{
+  id:106, v3:6, title:"身体与健康", pinyin:"Shēntǐ yǔ jiànkāng", vi:"Cơ thể & sức khỏe", gram:[], read:[],
+  vocab:[
+    {hz:"鼻子",py:"bízi",hv:"tị tử",vi:"mũi",pos:"danh từ",ex:{hz:"他的鼻子很大。",py:"Tā de bízi hěn dà.",vi:"Mũi của anh ấy rất to."}},
+    {hz:"坏处",py:"huàichù",hv:"hoại xứ",vi:"điều hại, tác hại",pos:"danh từ",ex:{hz:"吃太多糖对身体有坏处。",py:"Chī tài duō táng duì shēntǐ yǒu huàichù.",vi:"Ăn quá nhiều đường có hại cho cơ thể."}},
+    {hz:"活",py:"huó",hv:"hoạt",vi:"sống; việc (chân tay)",pos:"động từ / tính từ / danh từ",ex:{hz:"奶奶八十岁了，活得很健康。",py:"Nǎinai bāshí suì le, huó de hěn jiànkāng.",vi:"Bà tám mươi tuổi rồi, sống rất khỏe mạnh."}},
+    {hz:"减轻",py:"jiǎnqīng",hv:"giảm khinh",vi:"giảm nhẹ, làm nhẹ bớt",pos:"động từ",ex:{hz:"运动可以减轻压力。",py:"Yùndòng kěyǐ jiǎnqīng yālì.",vi:"Vận động có thể giảm bớt áp lực."}},
+    {hz:"咳",py:"ké",hv:"khái",vi:"ho",pos:"động từ",ex:{hz:"他感冒了，一直咳。",py:"Tā gǎnmào le, yìzhí ké.",vi:"Anh ấy bị cảm, ho suốt."}},
+    {hz:"量",py:"liáng",hv:"lượng",vi:"đo",pos:"động từ",ex:{hz:"医生给他量了体温。",py:"Yīshēng gěi tā liángle tǐwēn.",vi:"Bác sĩ đo nhiệt độ cho anh ấy."}},
+    {hz:"强",py:"qiáng",hv:"cường",vi:"mạnh, giỏi hơn",pos:"tính từ",ex:{hz:"他的力气很大，比以前强多了。",py:"Tā de lìqi hěn dà, bǐ yǐqián qiáng duō le.",vi:"Sức anh ấy rất lớn, mạnh hơn trước nhiều."}},
+    {hz:"全身",py:"quánshēn",hv:"toàn thân",vi:"toàn thân, khắp người",pos:"danh từ",ex:{hz:"跑步后他全身都是汗。",py:"Pǎobù hòu tā quánshēn dōu shì hàn.",vi:"Sau khi chạy bộ, khắp người anh ấy toàn mồ hôi."}},
+    {hz:"上门",py:"shàngmén",hv:"thượng môn",vi:"đến tận nhà",pos:"động từ",ex:{hz:"医生会上门看病。",py:"Yīshēng huì shàngmén kànbìng.",vi:"Bác sĩ sẽ đến tận nhà khám bệnh."}},
+    {hz:"生命",py:"shēngmìng",hv:"sinh mệnh",vi:"sinh mạng, sự sống",pos:"danh từ",ex:{hz:"生命只有一次。",py:"Shēngmìng zhǐyǒu yí cì.",vi:"Sinh mạng chỉ có một lần."}},
+    {hz:"受伤",py:"shòushāng",hv:"thụ thương",vi:"bị thương",pos:"động từ",ex:{hz:"他跑步的时候受伤了。",py:"Tā pǎobù de shíhou shòushāng le.",vi:"Anh ấy bị thương khi chạy bộ."}},
+    {hz:"体检",py:"tǐjiǎn",hv:"thể kiểm",vi:"khám sức khỏe",pos:"động từ",ex:{hz:"公司每年安排体检。",py:"Gōngsī měi nián ānpái tǐjiǎn.",vi:"Công ty hằng năm đều tổ chức khám sức khỏe."}},
+    {hz:"体温",py:"tǐwēn",hv:"thể ôn",vi:"thân nhiệt, nhiệt độ cơ thể",pos:"danh từ",ex:{hz:"他的体温有点儿高。",py:"Tā de tǐwēn yǒudiǎnr gāo.",vi:"Thân nhiệt của anh ấy hơi cao."}},
+    {hz:"体重",py:"tǐzhòng",hv:"thể trọng",vi:"cân nặng",pos:"danh từ",ex:{hz:"他的体重减轻了五公斤。",py:"Tā de tǐzhòng jiǎnqīngle wǔ gōngjīn.",vi:"Cân nặng của anh ấy đã giảm năm ki-lô-gam."}},
+    {hz:"痛",py:"tòng",hv:"thống",vi:"đau",pos:"tính từ / phó từ",ex:{hz:"他的腿痛得不能走路。",py:"Tā de tuǐ tòng de bù néng zǒulù.",vi:"Chân anh ấy đau đến mức không đi được."}},
+    {hz:"头痛",py:"tóutòng",hv:"đầu thống",vi:"đau đầu",pos:"tính từ",ex:{hz:"工作多的时候他常头痛。",py:"Gōngzuò duō de shíhou tā cháng tóutòng.",vi:"Khi nhiều việc anh ấy thường đau đầu."}},
+    {hz:"卫生",py:"wèishēng",hv:"vệ sinh",vi:"vệ sinh",pos:"tính từ / danh từ",ex:{hz:"吃饭前要注意卫生。",py:"Chīfàn qián yào zhùyì wèishēng.",vi:"Trước khi ăn phải chú ý vệ sinh."}},
+    {hz:"吸",py:"xī",hv:"hấp",vi:"hít, hút",pos:"động từ",ex:{hz:"他深深地吸了一口气。",py:"Tā shēnshēn de xīle yì kǒuqì.",vi:"Anh ấy hít một hơi thật sâu."}},
+    {hz:"血",py:"xiě",hv:"huyết",vi:"máu",pos:"danh từ",note:"Khẩu ngữ dùng riêng đọc <b>xiě</b>; trong từ ghép thường đọc <b>xuè</b> (血液).",ex:{hz:"他的手上有一点儿血。",py:"Tā de shǒu shàng yǒu yìdiǎnr xiě.",vi:"Trên tay anh ấy có một chút máu."}},
+    {hz:"烟",py:"yān",hv:"yên",vi:"thuốc lá; khói",pos:"danh từ",ex:{hz:"他的房间都是烟味。",py:"Tā de fángjiān dōu shì yānwèi.",vi:"Phòng của anh ấy toàn mùi thuốc lá."}},
+    {hz:"着",py:"zháo",hv:"trước",vi:"bị, mắc phải (lạnh); bắt (lửa)",pos:"động từ",note:"Đọc <b>zháo</b> trong 着凉, 着急, 着火, 睡着; đọc <b>zhe</b> khi là trợ từ (看着).",ex:{hz:"他着凉了，有点儿感冒。",py:"Tā zháoliáng le, yǒudiǎnr gǎnmào.",vi:"Anh ấy bị nhiễm lạnh, hơi cảm một chút."}}
+  ]
+},
+{
+  id:107, v3:7, title:"课堂学习", pinyin:"Kètáng xuéxí", vi:"Học tập trên lớp", gram:[], read:[],
+  vocab:[
+    {hz:"点名",py:"diǎnmíng",hv:"điểm danh",vi:"điểm danh",pos:"động từ",ex:{hz:"老师上课要点名。",py:"Lǎoshī shàngkè yào diǎnmíng.",vi:"Giáo viên lên lớp phải điểm danh."}},
+    {hz:"改",py:"gǎi",hv:"cải",vi:"sửa, thay đổi",pos:"động từ",ex:{hz:"请把这个词改一下。",py:"Qǐng bǎ zhège cí gǎi yíxià.",vi:"Hãy sửa từ này một chút."}},
+    {hz:"功课",py:"gōngkè",hv:"công khóa",vi:"bài vở, bài tập",pos:"danh từ",ex:{hz:"他每天复习功课。",py:"Tā měitiān fùxí gōngkè.",vi:"Ngày nào bạn ấy cũng ôn bài."}},
+    {hz:"教师",py:"jiàoshī",hv:"giáo sư",vi:"giáo viên (nghề)",pos:"danh từ",note:"Hán Việt là “giáo sư” nhưng nghĩa là <b>giáo viên</b>. Giáo sư đại học là <b>教授</b>.",ex:{hz:"她是一名中学教师。",py:"Tā shì yì míng zhōngxué jiàoshī.",vi:"Cô ấy là một giáo viên trung học."}},
+    {hz:"教学",py:"jiàoxué",hv:"giáo học",vi:"việc dạy học, giảng dạy",pos:"danh từ",ex:{hz:"他的教学方法很好。",py:"Tā de jiàoxué fāngfǎ hěn hǎo.",vi:"Phương pháp giảng dạy của thầy ấy rất tốt."}},
+    {hz:"举例",py:"jǔlì",hv:"cử lệ",vi:"lấy ví dụ",pos:"động từ",ex:{hz:"老师举例说明了这个词。",py:"Lǎoshī jǔlì shuōmíng le zhège cí.",vi:"Giáo viên lấy ví dụ giải thích từ này."}},
+    {hz:"科学",py:"kēxué",hv:"khoa học",vi:"khoa học",pos:"danh từ / tính từ",ex:{hz:"我们要科学地安排时间。",py:"Wǒmen yào kēxué de ānpái shíjiān.",vi:"Chúng ta phải sắp xếp thời gian một cách khoa học."}},
+    {hz:"课程",py:"kèchéng",hv:"khóa trình",vi:"môn học, chương trình học",pos:"danh từ",ex:{hz:"这个学期的课程很多。",py:"Zhège xuéqī de kèchéng hěn duō.",vi:"Học kỳ này có rất nhiều môn học."}},
+    {hz:"课堂",py:"kètáng",hv:"khóa đường",vi:"lớp học, giờ học",pos:"danh từ",ex:{hz:"课堂上大家都很认真。",py:"Kètáng shàng dàjiā dōu hěn rènzhēn.",vi:"Trong giờ học mọi người đều rất chăm chú."}},
+    {hz:"口语",py:"kǒuyǔ",hv:"khẩu ngữ",vi:"khẩu ngữ, kỹ năng nói",pos:"danh từ",ex:{hz:"他的口语进步很快。",py:"Tā de kǒuyǔ jìnbù hěn kuài.",vi:"Kỹ năng nói của bạn ấy tiến bộ rất nhanh."}},
+    {hz:"例子",py:"lìzi",hv:"lệ tử",vi:"ví dụ",pos:"danh từ",ex:{hz:"老师给了我们两个例子。",py:"Lǎoshī gěile wǒmen liǎng ge lìzi.",vi:"Giáo viên cho chúng tôi hai ví dụ."}},
+    {hz:"师生",py:"shīshēng",hv:"sư sinh",vi:"thầy và trò",pos:"danh từ",ex:{hz:"师生一起去公园吃饭。",py:"Shīshēng yìqǐ qù gōngyuán chīfàn.",vi:"Thầy trò cùng nhau ra công viên ăn cơm."}},
+    {hz:"听力",py:"tīnglì",hv:"thính lực",vi:"khả năng nghe, kỹ năng nghe",pos:"danh từ",ex:{hz:"他的汉语听力很好。",py:"Tā de Hànyǔ tīnglì hěn hǎo.",vi:"Kỹ năng nghe tiếng Trung của bạn ấy rất tốt."}},
+    {hz:"图",py:"tú",hv:"đồ",vi:"hình, tranh, sơ đồ",pos:"danh từ / động từ",ex:{hz:"请看书上的这张图。",py:"Qǐng kàn shū shang de zhè zhāng tú.",vi:"Hãy xem hình này trong sách."}},
+    {hz:"小组",py:"xiǎozǔ",hv:"tiểu tổ",vi:"nhóm, tổ",pos:"danh từ",ex:{hz:"学习小组每星期见面一次。",py:"Xuéxí xiǎozǔ měi xīngqī jiànmiàn yí cì.",vi:"Nhóm học tập mỗi tuần gặp nhau một lần."}},
+    {hz:"资料",py:"zīliào",hv:"tư liệu",vi:"tài liệu, tư liệu",pos:"danh từ",ex:{hz:"考试前要复习所有资料。",py:"Kǎoshì qián yào fùxí suǒyǒu zīliào.",vi:"Trước khi thi phải ôn tất cả tài liệu."}},
+    {hz:"自习",py:"zìxí",hv:"tự tập",vi:"tự học (giờ tự học)",pos:"động từ",ex:{hz:"下午有两节自习课。",py:"Xiàwǔ yǒu liǎng jié zìxí kè.",vi:"Buổi chiều có hai tiết tự học."}},
+    {hz:"自学",py:"zìxué",hv:"tự học",vi:"tự học (không có thầy dạy)",pos:"động từ",ex:{hz:"他在家自学汉语。",py:"Tā zài jiā zìxué Hànyǔ.",vi:"Anh ấy tự học tiếng Trung ở nhà."}},
+    {hz:"组",py:"zǔ",hv:"tổ",vi:"tổ, nhóm; bộ",pos:"danh từ / động từ / lượng từ",ex:{hz:"这个组有十个学生。",py:"Zhège zǔ yǒu shí ge xuéshēng.",vi:"Tổ này có mười học sinh."}},
+    {hz:"作文",py:"zuòwén",hv:"tác văn",vi:"bài văn; làm văn",pos:"động từ / danh từ",ex:{hz:"今天的作文很难写。",py:"Jīntiān de zuòwén hěn nán xiě.",vi:"Bài văn hôm nay rất khó viết."}}
+  ]
+},
+{
+  id:108, v3:8, title:"考试与大学", pinyin:"Kǎoshì yǔ dàxué", vi:"Thi cử & đại học", gram:[], read:[],
+  vocab:[
+    {hz:"报考",py:"bàokǎo",hv:"báo khảo",vi:"đăng ký dự thi",pos:"động từ",ex:{hz:"他想报考这个大学。",py:"Tā xiǎng bàokǎo zhège dàxué.",vi:"Bạn ấy muốn đăng ký thi vào trường đại học này."}},
+    {hz:"本科",py:"běnkē",hv:"bản khoa",vi:"hệ đại học (cử nhân)",pos:"danh từ",ex:{hz:"他在大学读本科。",py:"Tā zài dàxué dú běnkē.",vi:"Bạn ấy đang học hệ cử nhân ở trường đại học."}},
+    {hz:"笔试",py:"bǐshì",hv:"bút thí",vi:"thi viết",pos:"động từ",ex:{hz:"先笔试，后面试。",py:"Xiān bǐshì, hòu miànshì.",vi:"Thi viết trước, phỏng vấn sau."}},
+    {hz:"毕业生",py:"bìyèshēng",hv:"tất nghiệp sinh",vi:"sinh viên (học sinh) tốt nghiệp",pos:"danh từ",ex:{hz:"很多毕业生找不到工作。",py:"Hěn duō bìyèshēng zhǎo bu dào gōngzuò.",vi:"Rất nhiều sinh viên tốt nghiệp không tìm được việc làm."}},
+    {hz:"答",py:"dá",hv:"đáp",vi:"trả lời, đáp",pos:"động từ",ex:{hz:"这个问题他答对了。",py:"Zhège wèntí tā dá duì le.",vi:"Câu hỏi này bạn ấy trả lời đúng rồi."}},
+    {hz:"分数",py:"fēnshù",hv:"phân số",vi:"điểm số; phân số",pos:"danh từ",ex:{hz:"他的考试分数很高。",py:"Tā de kǎoshì fēnshù hěn gāo.",vi:"Điểm thi của bạn ấy rất cao."}},
+    {hz:"高考",py:"gāokǎo",hv:"cao khảo",vi:"kỳ thi đại học (Trung Quốc)",pos:"danh từ",ex:{hz:"高考在每年的六月。",py:"Gāokǎo zài měi nián de liù yuè.",vi:"Kỳ thi đại học diễn ra vào tháng sáu hằng năm."}},
+    {hz:"奖学金",py:"jiǎngxuéjīn",hv:"tưởng học kim",vi:"học bổng",pos:"danh từ",ex:{hz:"他得到了大学的奖学金。",py:"Tā dédàole dàxué de jiǎngxuéjīn.",vi:"Bạn ấy đã nhận được học bổng của trường đại học."}},
+    {hz:"考生",py:"kǎoshēng",hv:"khảo sinh",vi:"thí sinh",pos:"danh từ",ex:{hz:"今年的考生比去年多。",py:"Jīnnián de kǎoshēng bǐ qùnián duō.",vi:"Thí sinh năm nay đông hơn năm ngoái."}},
+    {hz:"期末",py:"qīmò",hv:"kỳ mạt",vi:"cuối kỳ",pos:"danh từ",ex:{hz:"期末考试快到了。",py:"Qīmò kǎoshì kuài dào le.",vi:"Sắp đến thi cuối kỳ rồi."}},
+    {hz:"期中",py:"qīzhōng",hv:"kỳ trung",vi:"giữa kỳ",pos:"danh từ",ex:{hz:"期中考试不难。",py:"Qīzhōng kǎoshì bù nán.",vi:"Thi giữa kỳ không khó."}},
+    {hz:"入",py:"rù",hv:"nhập",vi:"vào",pos:"động từ",ex:{hz:"他今年考入了大学。",py:"Tā jīnnián kǎorùle dàxué.",vi:"Năm nay bạn ấy đã thi đỗ vào đại học."}},
+    {hz:"入学",py:"rùxué",hv:"nhập học",vi:"nhập học",pos:"động từ",ex:{hz:"孩子们九月入学。",py:"Háizimen jiǔ yuè rùxué.",vi:"Các em nhập học vào tháng chín."}},
+    {hz:"试题",py:"shìtí",hv:"thí đề",vi:"đề thi, câu hỏi thi",pos:"danh từ",ex:{hz:"这次的试题有点儿难。",py:"Zhè cì de shìtí yǒudiǎnr nán.",vi:"Đề thi lần này hơi khó."}},
+    {hz:"学费",py:"xuéfèi",hv:"học phí",vi:"học phí",pos:"danh từ",ex:{hz:"大学的学费很贵。",py:"Dàxué de xuéfèi hěn guì.",vi:"Học phí đại học rất đắt."}},
+    {hz:"学院",py:"xuéyuàn",hv:"học viện",vi:"học viện, khoa",pos:"danh từ",ex:{hz:"他是这个学院的老师。",py:"Tā shì zhège xuéyuàn de lǎoshī.",vi:"Anh ấy là giáo viên của học viện này."}},
+    {hz:"研究生",py:"yánjiūshēng",hv:"nghiên cứu sinh",vi:"học viên cao học, nghiên cứu sinh",pos:"danh từ",note:"Ở Trung Quốc gồm cả <b>thạc sĩ và tiến sĩ</b>, rộng hơn “nghiên cứu sinh” trong tiếng Việt.",ex:{hz:"他是一名研究生。",py:"Tā shì yì míng yánjiūshēng.",vi:"Anh ấy là một học viên cao học."}}
+  ]
+},
+{
+  id:109, v3:9, title:"工作", pinyin:"Gōngzuò", vi:"Công việc", gram:[], read:[],
+  vocab:[
+    {hz:"办公",py:"bàngōng",hv:"biện công",vi:"làm việc (việc văn phòng)",pos:"động từ",ex:{hz:"他在家里办公。",py:"Tā zài jiā lǐ bàngōng.",vi:"Anh ấy làm việc ở nhà."}},
+    {hz:"办事",py:"bànshì",hv:"biện sự",vi:"làm việc, giải quyết công chuyện",pos:"động từ",ex:{hz:"他今天出去办事了。",py:"Tā jīntiān chūqù bànshì le.",vi:"Hôm nay anh ấy ra ngoài giải quyết công việc rồi."}},
+    {hz:"表现",py:"biǎoxiàn",hv:"biểu hiện",vi:"thể hiện; biểu hiện",pos:"động từ",ex:{hz:"他今天表现很好。",py:"Tā jīntiān biǎoxiàn hěn hǎo.",vi:"Hôm nay anh ấy thể hiện rất tốt."}},
+    {hz:"部门",py:"bùmén",hv:"bộ môn",vi:"bộ phận, phòng ban",pos:"danh từ",ex:{hz:"他在公司的这个部门工作。",py:"Tā zài gōngsī de zhège bùmén gōngzuò.",vi:"Anh ấy làm ở bộ phận này của công ty."}},
+    {hz:"厂",py:"chǎng",hv:"xưởng",vi:"xưởng, nhà máy",pos:"danh từ",ex:{hz:"这个厂有一千个工人。",py:"Zhège chǎng yǒu yìqiān ge gōngrén.",vi:"Nhà máy này có một nghìn công nhân."}},
+    {hz:"打工",py:"dǎgōng",hv:"đả công",vi:"làm thuê, làm thêm",pos:"động từ",ex:{hz:"他周末去饭馆打工。",py:"Tā zhōumò qù fànguǎn dǎgōng.",vi:"Cuối tuần anh ấy đi làm thêm ở quán ăn."}},
+    {hz:"单位",py:"dānwèi",hv:"đơn vị",vi:"đơn vị, cơ quan",pos:"danh từ",ex:{hz:"他在一家大单位工作。",py:"Tā zài yì jiā dà dānwèi gōngzuò.",vi:"Anh ấy làm việc ở một cơ quan lớn."}},
+    {hz:"当",py:"dāng",hv:"đương",vi:"làm (nghề); khi",pos:"động từ / giới từ",ex:{hz:"他当了很多年老师。",py:"Tā dāngle hěn duō nián lǎoshī.",vi:"Anh ấy làm giáo viên nhiều năm rồi."}},
+    {hz:"法律",py:"fǎlǜ",hv:"pháp luật",vi:"pháp luật",pos:"danh từ",ex:{hz:"大家要学习法律。",py:"Dàjiā yào xuéxí fǎlǜ.",vi:"Mọi người cần học tập pháp luật."}},
+    {hz:"负责人",py:"fùzérén",hv:"phụ trách nhân",vi:"người phụ trách",pos:"danh từ",ex:{hz:"负责人明天来检查。",py:"Fùzérén míngtiān lái jiǎnchá.",vi:"Ngày mai người phụ trách sẽ đến kiểm tra."}},
+    {hz:"工厂",py:"gōngchǎng",hv:"công xưởng",vi:"nhà máy, công xưởng",pos:"danh từ",ex:{hz:"这是一家汽车工厂。",py:"Zhè shì yì jiā qìchē gōngchǎng.",vi:"Đây là một nhà máy ô tô."}},
+    {hz:"工人",py:"gōngrén",hv:"công nhân",vi:"công nhân",pos:"danh từ",ex:{hz:"工厂里有很多工人。",py:"Gōngchǎng lǐ yǒu hěn duō gōngrén.",vi:"Trong nhà máy có rất nhiều công nhân."}},
+    {hz:"管",py:"guǎn",hv:"quản",vi:"quản lý, trông coi",pos:"động từ / danh từ / lượng từ",ex:{hz:"他管着三个部门。",py:"Tā guǎnzhe sān ge bùmén.",vi:"Anh ấy quản lý ba bộ phận."}},
+    {hz:"面试",py:"miànshì",hv:"diện thí",vi:"phỏng vấn",pos:"động từ",ex:{hz:"他明天去公司面试。",py:"Tā míngtiān qù gōngsī miànshì.",vi:"Ngày mai anh ấy đến công ty phỏng vấn."}},
+    {hz:"取消",py:"qǔxiāo",hv:"thủ tiêu",vi:"hủy, hủy bỏ",pos:"động từ",note:"Hán Việt “thủ tiêu” nhưng nghĩa là <b>hủy bỏ</b> (lịch, đơn, chuyến bay).",ex:{hz:"因为下雨，会议取消了。",py:"Yīnwèi xià yǔ, huìyì qǔxiāo le.",vi:"Vì trời mưa nên cuộc họp bị hủy."}},
+    {hz:"人员",py:"rényuán",hv:"nhân viên",vi:"nhân viên, nhân sự",pos:"danh từ",ex:{hz:"医院的工作人员很辛苦。",py:"Yīyuàn de gōngzuò rényuán hěn xīnkǔ.",vi:"Nhân viên bệnh viện rất vất vả."}},
+    {hz:"填写",py:"tiánxiě",hv:"điền tả",vi:"điền (biểu mẫu)",pos:"động từ",ex:{hz:"请填写这张表格。",py:"Qǐng tiánxiě zhè zhāng biǎogé.",vi:"Vui lòng điền vào biểu mẫu này."}},
+    {hz:"文件",py:"wénjiàn",hv:"văn kiện",vi:"tài liệu, văn kiện; tệp (file)",pos:"danh từ",ex:{hz:"请把这个文件发给我。",py:"Qǐng bǎ zhège wénjiàn fā gěi wǒ.",vi:"Hãy gửi tài liệu này cho tôi."}},
+    {hz:"院长",py:"yuànzhǎng",hv:"viện trưởng",vi:"viện trưởng, giám đốc (bệnh viện, học viện)",pos:"danh từ",ex:{hz:"院长在办公室开会。",py:"Yuànzhǎng zài bàngōngshì kāihuì.",vi:"Viện trưởng đang họp ở văn phòng."}},
+    {hz:"证",py:"zhèng",hv:"chứng",vi:"thẻ, giấy chứng nhận",pos:"danh từ",ex:{hz:"买票的时候要带学生证。",py:"Mǎi piào de shíhou yào dài xuéshēngzhèng.",vi:"Khi mua vé phải mang thẻ sinh viên."}}
+  ]
+},
+{
+  id:110, v3:10, title:"科技与网络", pinyin:"Kējì yǔ wǎngluò", vi:"Công nghệ, mạng & truyền thông", gram:[], read:[],
+  vocab:[
+    {hz:"播放",py:"bōfàng",hv:"bá phóng",vi:"phát, phát sóng",pos:"động từ",ex:{hz:"电视正在播放新闻。",py:"Diànshì zhèngzài bōfàng xīnwén.",vi:"Tivi đang phát tin tức."}},
+    {hz:"查看",py:"chákàn",hv:"tra khán",vi:"xem, kiểm tra",pos:"động từ",ex:{hz:"请查看你的邮件。",py:"Qǐng chákàn nǐ de yóujiàn.",vi:"Vui lòng kiểm tra email của bạn."}},
+    {hz:"查找",py:"cházhǎo",hv:"tra trảo",vi:"tra tìm, tìm kiếm",pos:"động từ",ex:{hz:"我在网上查找资料。",py:"Wǒ zài wǎngshang cházhǎo zīliào.",vi:"Tôi tìm tài liệu trên mạng."}},
+    {hz:"打印机",py:"dǎyìnjī",hv:"đả ấn cơ",vi:"máy in",pos:"danh từ",ex:{hz:"办公室的打印机坏了。",py:"Bàngōngshì de dǎyìnjī huài le.",vi:"Máy in ở văn phòng hỏng rồi."}},
+    {hz:"电视剧",py:"diànshìjù",hv:"điện thị kịch",vi:"phim truyền hình",pos:"danh từ",ex:{hz:"这部电视剧很有意思。",py:"Zhè bù diànshìjù hěn yǒu yìsi.",vi:"Bộ phim truyền hình này rất hay."}},
+    {hz:"发送",py:"fāsòng",hv:"phát tống",vi:"gửi, gửi đi",pos:"động từ",ex:{hz:"请把文件发送给我。",py:"Qǐng bǎ wénjiàn fāsòng gěi wǒ.",vi:"Vui lòng gửi tệp cho tôi."}},
+    {hz:"回复",py:"huífù",hv:"hồi phục",vi:"trả lời, hồi đáp",pos:"động từ",ex:{hz:"请回复我的邮件。",py:"Qǐng huífù wǒ de yóujiàn.",vi:"Vui lòng trả lời email của tôi."}},
+    {hz:"回信",py:"huíxìn",hv:"hồi tín",vi:"hồi âm; thư trả lời",pos:"động từ / danh từ",ex:{hz:"我给他写了一封回信。",py:"Wǒ gěi tā xiěle yì fēng huíxìn.",vi:"Tôi đã viết cho anh ấy một bức thư trả lời."}},
+    {hz:"获取",py:"huòqǔ",hv:"hoạch thủ",vi:"thu được, lấy được",pos:"động từ",ex:{hz:"网上可以获取很多信息。",py:"Wǎngshang kěyǐ huòqǔ hěn duō xìnxī.",vi:"Trên mạng có thể lấy được nhiều thông tin."}},
+    {hz:"科技",py:"kējì",hv:"khoa kỹ",vi:"khoa học kỹ thuật, công nghệ",pos:"danh từ",ex:{hz:"科技改变了我们的生活。",py:"Kējì gǎibiànle wǒmen de shēnghuó.",vi:"Công nghệ đã thay đổi cuộc sống của chúng ta."}},
+    {hz:"牌",py:"pái",hv:"bài",vi:"nhãn hiệu; thẻ, bài",pos:"danh từ",ex:{hz:"你知道这是什么牌的手机吗？",py:"Nǐ zhīdào zhè shì shénme pái de shǒujī ma?",vi:"Bạn có biết đây là điện thoại hiệu gì không?"}},
+    {hz:"扫码",py:"sǎomǎ",hv:"tảo mã",vi:"quét mã (QR)",pos:"động từ",ex:{hz:"进地铁站要先扫码。",py:"Jìn dìtiězhàn yào xiān sǎomǎ.",vi:"Vào ga tàu điện ngầm phải quét mã trước."}},
+    {hz:"视频",py:"shìpín",hv:"thị tần",vi:"video",pos:"danh từ",ex:{hz:"我在网上看了一个视频。",py:"Wǒ zài wǎngshang kànle yí ge shìpín.",vi:"Tôi đã xem một video trên mạng."}},
+    {hz:"收听",py:"shōutīng",hv:"thu thính",vi:"nghe (đài, chương trình)",pos:"động từ",ex:{hz:"他早上收听广播。",py:"Tā zǎoshang shōutīng guǎngbō.",vi:"Buổi sáng anh ấy nghe đài."}},
+    {hz:"说明书",py:"shuōmíngshū",hv:"thuyết minh thư",vi:"sách hướng dẫn sử dụng",pos:"danh từ",ex:{hz:"请先看说明书再使用。",py:"Qǐng xiān kàn shuōmíngshū zài shǐyòng.",vi:"Hãy xem hướng dẫn trước rồi mới sử dụng."}},
+    {hz:"听众",py:"tīngzhòng",hv:"thính chúng",vi:"thính giả, người nghe",pos:"danh từ",ex:{hz:"这个广播有很多听众。",py:"Zhège guǎngbō yǒu hěn duō tīngzhòng.",vi:"Đài phát thanh này có rất nhiều thính giả."}},
+    {hz:"图片",py:"túpiàn",hv:"đồ phiến",vi:"hình ảnh, tranh ảnh",pos:"danh từ",ex:{hz:"这篇文章有很多图片。",py:"Zhè piān wénzhāng yǒu hěn duō túpiàn.",vi:"Bài viết này có rất nhiều hình ảnh."}},
+    {hz:"推出",py:"tuīchū",hv:"thôi xuất",vi:"tung ra, cho ra mắt",pos:"động từ",ex:{hz:"这家公司推出了新的手机。",py:"Zhè jiā gōngsī tuīchūle xīn de shǒujī.",vi:"Công ty này đã cho ra mắt điện thoại mới."}},
+    {hz:"网页",py:"wǎngyè",hv:"võng hiệt",vi:"trang web",pos:"danh từ",ex:{hz:"请打开这个网页。",py:"Qǐng dǎkāi zhège wǎngyè.",vi:"Hãy mở trang web này."}},
+    {hz:"网友",py:"wǎngyǒu",hv:"võng hữu",vi:"bạn trên mạng, cư dân mạng",pos:"danh từ",ex:{hz:"他在网上认识了一个网友。",py:"Tā zài wǎngshang rènshile yí ge wǎngyǒu.",vi:"Anh ấy quen một người bạn trên mạng."}},
+    {hz:"网址",py:"wǎngzhǐ",hv:"võng chỉ",vi:"địa chỉ web",pos:"danh từ",ex:{hz:"请把网址发给我。",py:"Qǐng bǎ wǎngzhǐ fā gěi wǒ.",vi:"Hãy gửi địa chỉ web cho tôi."}},
+    {hz:"线上",py:"xiànshàng",hv:"tuyến thượng",vi:"trực tuyến, online",pos:"danh từ",ex:{hz:"这个课程可以在线上学。",py:"Zhège kèchéng kěyǐ zài xiànshàng xué.",vi:"Khóa học này có thể học trực tuyến."}},
+    {hz:"线下",py:"xiànxià",hv:"tuyến hạ",vi:"trực tiếp, offline",pos:"danh từ",ex:{hz:"线下活动每星期举行一次。",py:"Xiànxià huódòng měi xīngqī jǔxíng yí cì.",vi:"Hoạt động trực tiếp được tổ chức mỗi tuần một lần."}},
+    {hz:"信号",py:"xìnhào",hv:"tín hiệu",vi:"tín hiệu, sóng",pos:"danh từ",ex:{hz:"山里手机信号不好。",py:"Shān lǐ shǒujī xìnhào bù hǎo.",vi:"Trong núi tín hiệu điện thoại không tốt."}},
+    {hz:"转发",py:"zhuǎnfā",hv:"chuyển phát",vi:"chuyển tiếp (tin nhắn), chia sẻ lại",pos:"động từ",ex:{hz:"请把这个消息转发给他。",py:"Qǐng bǎ zhège xiāoxi zhuǎnfā gěi tā.",vi:"Hãy chuyển tiếp tin nhắn này cho anh ấy."}}
+  ]
+},
+{
+  id:111, v3:11, title:"交通", pinyin:"Jiāotōng", vi:"Giao thông", gram:[], read:[],
+  vocab:[
+    {hz:"安检",py:"ānjiǎn",hv:"an kiểm",vi:"kiểm tra an ninh",pos:"động từ",ex:{hz:"坐飞机前要先过安检。",py:"Zuò fēijī qián yào xiān guò ānjiǎn.",vi:"Trước khi đi máy bay phải qua kiểm tra an ninh."}},
+    {hz:"车速",py:"chēsù",hv:"xa tốc",vi:"tốc độ xe",pos:"danh từ",ex:{hz:"市里的车速很慢。",py:"Shì lǐ de chēsù hěn màn.",vi:"Tốc độ xe trong thành phố rất chậm."}},
+    {hz:"车位",py:"chēwèi",hv:"xa vị",vi:"chỗ đỗ xe",pos:"danh từ",ex:{hz:"停车场没有车位了。",py:"Tíngchēchǎng méiyǒu chēwèi le.",vi:"Bãi đỗ xe không còn chỗ nữa."}},
+    {hz:"乘",py:"chéng",hv:"thừa",vi:"đi, đáp (phương tiện)",pos:"động từ",ex:{hz:"请乘二路公共汽车。",py:"Qǐng chéng èr lù gōnggòng qìchē.",vi:"Xin hãy đi xe buýt số hai."}},
+    {hz:"乘客",py:"chéngkè",hv:"thừa khách",vi:"hành khách (trên xe, tàu, máy bay)",pos:"danh từ",ex:{hz:"公共汽车上的乘客很多。",py:"Gōnggòng qìchē shàng de chéngkè hěn duō.",vi:"Hành khách trên xe buýt rất đông."}},
+    {hz:"出行",py:"chūxíng",hv:"xuất hành",vi:"đi lại, đi ra ngoài (đi xa)",pos:"động từ",ex:{hz:"冬天出行要注意安全。",py:"Dōngtiān chūxíng yào zhùyì ānquán.",vi:"Mùa đông đi lại phải chú ý an toàn."}},
+    {hz:"错过",py:"cuòguò",hv:"thác quá",vi:"bỏ lỡ, lỡ",pos:"động từ",ex:{hz:"我们错过了火车。",py:"Wǒmen cuòguòle huǒchē.",vi:"Chúng tôi đã lỡ chuyến tàu."}},
+    {hz:"大巴",py:"dàbā",hv:"đại ba",vi:"xe khách, xe buýt lớn",pos:"danh từ",ex:{hz:"我们坐大巴去机场。",py:"Wǒmen zuò dàbā qù jīchǎng.",vi:"Chúng tôi đi xe khách ra sân bay."}},
+    {hz:"道路",py:"dàolù",hv:"đạo lộ",vi:"đường sá, con đường",pos:"danh từ",ex:{hz:"这条道路很长。",py:"Zhè tiáo dàolù hěn cháng.",vi:"Con đường này rất dài."}},
+    {hz:"电动车",py:"diàndòngchē",hv:"điện động xa",vi:"xe điện",pos:"danh từ",ex:{hz:"他骑电动车去上班。",py:"Tā qí diàndòngchē qù shàngbān.",vi:"Anh ấy đi xe điện đi làm."}},
+    {hz:"动车",py:"dòngchē",hv:"động xa",vi:"tàu cao tốc (loại D)",pos:"danh từ",ex:{hz:"坐动车去上海很快。",py:"Zuò dòngchē qù Shànghǎi hěn kuài.",vi:"Đi tàu cao tốc đến Thượng Hải rất nhanh."}},
+    {hz:"高速",py:"gāosù",hv:"cao tốc",vi:"cao tốc, tốc độ cao",pos:"tính từ",ex:{hz:"高速公路上车很多。",py:"Gāosù gōnglù shàng chē hěn duō.",vi:"Trên đường cao tốc có rất nhiều xe."}},
+    {hz:"公路",py:"gōnglù",hv:"công lộ",vi:"đường quốc lộ, đường cái",pos:"danh từ",ex:{hz:"公路上有很多汽车。",py:"Gōnglù shàng yǒu hěn duō qìchē.",vi:"Trên quốc lộ có rất nhiều ô tô."}},
+    {hz:"换乘",py:"huànchéng",hv:"hoán thừa",vi:"đổi tàu, chuyển tuyến",pos:"động từ",ex:{hz:"在下一站换乘地铁。",py:"Zài xià yí zhàn huànchéng dìtiě.",vi:"Đổi sang tàu điện ngầm ở trạm tiếp theo."}},
+    {hz:"交警",py:"jiāojǐng",hv:"giao cảnh",vi:"cảnh sát giao thông",pos:"danh từ",ex:{hz:"交警在路口管理交通。",py:"Jiāojǐng zài lùkǒu guǎnlǐ jiāotōng.",vi:"Cảnh sát giao thông điều khiển giao thông ở giao lộ."}},
+    {hz:"路过",py:"lùguò",hv:"lộ quá",vi:"đi ngang qua",pos:"động từ",ex:{hz:"我路过那家商店。",py:"Wǒ lùguò nà jiā shāngdiàn.",vi:"Tôi đi ngang qua cửa hàng đó."}},
+    {hz:"前方",py:"qiánfāng",hv:"tiền phương",vi:"phía trước",pos:"danh từ",ex:{hz:"前方路口有红绿灯。",py:"Qiánfāng lùkǒu yǒu hóng-lǜdēng.",vi:"Giao lộ phía trước có đèn giao thông."}},
+    {hz:"十字路口",py:"shízì lùkǒu",hv:"thập tự lộ khẩu",vi:"ngã tư",pos:"cụm từ",ex:{hz:"在十字路口要小心。",py:"Zài shízì lùkǒu yào xiǎoxīn.",vi:"Ở ngã tư phải cẩn thận."}},
+    {hz:"售票员",py:"shòupiàoyuán",hv:"thụ phiếu viên",vi:"nhân viên bán vé",pos:"danh từ",ex:{hz:"售票员在卖车票。",py:"Shòupiàoyuán zài mài chēpiào.",vi:"Nhân viên bán vé đang bán vé xe."}},
+    {hz:"停车",py:"tíngchē",hv:"đình xa",vi:"đỗ xe, dừng xe",pos:"động từ",ex:{hz:"这里不能停车。",py:"Zhèlǐ bù néng tíngchē.",vi:"Ở đây không được đỗ xe."}},
+    {hz:"停车场",py:"tíngchēchǎng",hv:"đình xa trường",vi:"bãi đỗ xe",pos:"danh từ",ex:{hz:"商场的停车场很大。",py:"Shāngchǎng de tíngchēchǎng hěn dà.",vi:"Bãi đỗ xe của trung tâm thương mại rất lớn."}}
+  ]
+},
+{
+  id:112, v3:12, title:"旅行", pinyin:"Lǚxíng", vi:"Du lịch", gram:[], read:[],
+  vocab:[
+    {hz:"背包",py:"bēibāo",hv:"bối bao",vi:"ba lô",pos:"danh từ",ex:{hz:"我的背包很旧。",py:"Wǒ de bēibāo hěn jiù.",vi:"Ba lô của tôi rất cũ."}},
+    {hz:"登机",py:"dēngjī",hv:"đăng cơ",vi:"lên máy bay",pos:"động từ",ex:{hz:"登机时间到了。",py:"Dēngjī shíjiān dào le.",vi:"Đến giờ lên máy bay rồi."}},
+    {hz:"订",py:"dìng",hv:"đính",vi:"đặt (vé, phòng, món)",pos:"động từ",ex:{hz:"我订了两张机票。",py:"Wǒ dìngle liǎng zhāng jīpiào.",vi:"Tôi đã đặt hai vé máy bay."}},
+    {hz:"度假",py:"dùjià",hv:"độ giá",vi:"đi nghỉ, nghỉ dưỡng",pos:"động từ",ex:{hz:"夏天我们去海边度假。",py:"Xiàtiān wǒmen qù hǎibiān dùjià.",vi:"Mùa hè chúng tôi đi nghỉ ở biển."}},
+    {hz:"风景",py:"fēngjǐng",hv:"phong cảnh",vi:"phong cảnh",pos:"danh từ",ex:{hz:"这里的风景很美。",py:"Zhèlǐ de fēngjǐng hěn měi.",vi:"Phong cảnh ở đây rất đẹp."}},
+    {hz:"景点",py:"jǐngdiǎn",hv:"cảnh điểm",vi:"điểm tham quan",pos:"danh từ",ex:{hz:"这里有五个著名景点。",py:"Zhèlǐ yǒu wǔ ge zhùmíng jǐngdiǎn.",vi:"Ở đây có năm điểm tham quan nổi tiếng."}},
+    {hz:"景区",py:"jǐngqū",hv:"cảnh khu",vi:"khu du lịch, khu thắng cảnh",pos:"danh từ",ex:{hz:"景区里游客很多。",py:"Jǐngqū lǐ yóukè hěn duō.",vi:"Trong khu du lịch có rất nhiều du khách."}},
+    {hz:"旅馆",py:"lǚguǎn",hv:"lữ quán",vi:"nhà nghỉ, khách sạn nhỏ",pos:"danh từ",ex:{hz:"我们住在一家小旅馆。",py:"Wǒmen zhù zài yì jiā xiǎo lǚguǎn.",vi:"Chúng tôi ở một nhà nghỉ nhỏ."}},
+    {hz:"旅客",py:"lǚkè",hv:"lữ khách",vi:"lữ khách, hành khách",pos:"danh từ",ex:{hz:"火车站的旅客很多。",py:"Huǒchēzhàn de lǚkè hěn duō.",vi:"Ga tàu có rất đông hành khách."}},
+    {hz:"美景",py:"měijǐng",hv:"mỹ cảnh",vi:"cảnh đẹp",pos:"danh từ",ex:{hz:"山上有很多美景。",py:"Shān shàng yǒu hěn duō měijǐng.",vi:"Trên núi có rất nhiều cảnh đẹp."}},
+    {hz:"目的地",py:"mùdìdì",hv:"mục đích địa",vi:"điểm đến, nơi đến",pos:"danh từ",ex:{hz:"火车很快就到目的地了。",py:"Huǒchē hěn kuài jiù dào mùdìdì le.",vi:"Tàu sắp đến nơi rồi."}},
+    {hz:"入住",py:"rùzhù",hv:"nhập trú",vi:"nhận phòng, vào ở",pos:"động từ",ex:{hz:"他们下午入住酒店。",py:"Tāmen xiàwǔ rùzhù jiǔdiàn.",vi:"Buổi chiều họ nhận phòng khách sạn."}},
+    {hz:"身份证",py:"shēnfènzhèng",hv:"thân phận chứng",vi:"chứng minh thư, căn cước công dân",pos:"danh từ",ex:{hz:"坐火车要带身份证。",py:"Zuò huǒchē yào dài shēnfènzhèng.",vi:"Đi tàu hỏa phải mang căn cước."}},
+    {hz:"使馆",py:"shǐguǎn",hv:"sứ quán",vi:"đại sứ quán",pos:"danh từ",ex:{hz:"使馆的工作很忙。",py:"Shǐguǎn de gōngzuò hěn máng.",vi:"Công việc của đại sứ quán rất bận."}},
+    {hz:"游玩",py:"yóuwán",hv:"du ngoạn",vi:"đi chơi, vui chơi",pos:"động từ",ex:{hz:"游客们在公园里游玩。",py:"Yóukèmen zài gōngyuán lǐ yóuwán.",vi:"Du khách vui chơi trong công viên."}},
+    {hz:"证件",py:"zhèngjiàn",hv:"chứng kiện",vi:"giấy tờ tùy thân",pos:"danh từ",ex:{hz:"进机场要检查证件。",py:"Jìn jīchǎng yào jiǎnchá zhèngjiàn.",vi:"Vào sân bay phải kiểm tra giấy tờ."}},
+    {hz:"转机",py:"zhuǎnjī",hv:"chuyển cơ",vi:"chuyển máy bay, quá cảnh",pos:"động từ",ex:{hz:"我们在上海转机去外国。",py:"Wǒmen zài Shànghǎi zhuǎnjī qù wàiguó.",vi:"Chúng tôi chuyển máy bay ở Thượng Hải để ra nước ngoài."}}
+  ]
+},
+{
+  id:113, v3:13, title:"地方与方位", pinyin:"Dìfang yǔ fāngwèi", vi:"Nơi chốn & phương hướng", gram:[], read:[],
+  vocab:[
+    {hz:"北部",py:"běibù",hv:"bắc bộ",vi:"miền Bắc, phía bắc",pos:"danh từ",ex:{hz:"城市的北部有一座山。",py:"Chéngshì de běibù yǒu yí zuò shān.",vi:"Phía bắc thành phố có một ngọn núi."}},
+    {hz:"城",py:"chéng",hv:"thành",vi:"thành phố; tường thành",pos:"danh từ",ex:{hz:"这座城有很长的历史。",py:"Zhè zuò chéng yǒu hěn cháng de lìshǐ.",vi:"Thành phố này có lịch sử rất lâu đời."}},
+    {hz:"出口",py:"chūkǒu",hv:"xuất khẩu",vi:"lối ra; xuất khẩu",pos:"danh từ / động từ",ex:{hz:"剧院的出口在那边。",py:"Jùyuàn de chūkǒu zài nàbiān.",vi:"Lối ra của nhà hát ở bên kia."}},
+    {hz:"村",py:"cūn",hv:"thôn",vi:"thôn, làng",pos:"danh từ",ex:{hz:"他们村有一百多人。",py:"Tāmen cūn yǒu yìbǎi duō rén.",vi:"Làng họ có hơn một trăm người."}},
+    {hz:"大厅",py:"dàtīng",hv:"đại sảnh",vi:"đại sảnh, sảnh lớn",pos:"danh từ",ex:{hz:"大厅里人很多。",py:"Dàtīng lǐ rén hěn duō.",vi:"Trong sảnh có rất đông người."}},
+    {hz:"底下",py:"dǐxia",hv:"để hạ",vi:"bên dưới, dưới",pos:"danh từ",ex:{hz:"桌子底下有一只猫。",py:"Zhuōzi dǐxia yǒu yì zhī māo.",vi:"Dưới gầm bàn có một con mèo."}},
+    {hz:"东部",py:"dōngbù",hv:"đông bộ",vi:"miền Đông, phía đông",pos:"danh từ",ex:{hz:"城市东部有一个公园。",py:"Chéngshì dōngbù yǒu yí ge gōngyuán.",vi:"Phía đông thành phố có một công viên."}},
+    {hz:"各地",py:"gèdì",hv:"các địa",vi:"các nơi, khắp nơi",pos:"danh từ",ex:{hz:"各地游客都来这里。",py:"Gèdì yóukè dōu lái zhèlǐ.",vi:"Du khách khắp nơi đều đến đây."}},
+    {hz:"公共",py:"gōnggòng",hv:"công cộng",vi:"công cộng",pos:"tính từ",ex:{hz:"公共汽车很方便。",py:"Gōnggòng qìchē hěn fāngbiàn.",vi:"Xe buýt (xe công cộng) rất tiện."}},
+    {hz:"家乡",py:"jiāxiāng",hv:"gia hương",vi:"quê hương",pos:"danh từ",ex:{hz:"我的家乡在南方。",py:"Wǒ de jiāxiāng zài nánfāng.",vi:"Quê hương tôi ở miền Nam."}},
+    {hz:"街道",py:"jiēdào",hv:"nhai đạo",vi:"đường phố",pos:"danh từ",ex:{hz:"这条街道很干净。",py:"Zhè tiáo jiēdào hěn gānjìng.",vi:"Con phố này rất sạch."}},
+    {hz:"进入",py:"jìnrù",hv:"tiến nhập",vi:"vào, bước vào",pos:"động từ",ex:{hz:"请进入教室上课。",py:"Qǐng jìnrù jiàoshì shàngkè.",vi:"Mời vào lớp học."}},
+    {hz:"距离",py:"jùlí",hv:"cự ly",vi:"khoảng cách; cách",pos:"động từ / danh từ",ex:{hz:"这两个城市的距离很远。",py:"Zhè liǎng ge chéngshì de jùlí hěn yuǎn.",vi:"Khoảng cách giữa hai thành phố này rất xa."}},
+    {hz:"老家",py:"lǎojiā",hv:"lão gia",vi:"quê, quê quán",pos:"danh từ",ex:{hz:"我的老家在一个小村子。",py:"Wǒ de lǎojiā zài yí ge xiǎo cūnzi.",vi:"Quê tôi ở một ngôi làng nhỏ."}},
+    {hz:"南部",py:"nánbù",hv:"nam bộ",vi:"miền Nam, phía nam",pos:"danh từ",ex:{hz:"城市的南部有一个公园。",py:"Chéngshì de nánbù yǒu yí ge gōngyuán.",vi:"Phía nam thành phố có một công viên."}},
+    {hz:"农村",py:"nóngcūn",hv:"nông thôn",vi:"nông thôn",pos:"danh từ",ex:{hz:"他从小在农村长大。",py:"Tā cóngxiǎo zài nóngcūn zhǎngdà.",vi:"Anh ấy từ nhỏ đã lớn lên ở nông thôn."}},
+    {hz:"区",py:"qū",hv:"khu",vi:"quận, khu, vùng",pos:"danh từ",ex:{hz:"这个区有很多学校。",py:"Zhège qū yǒu hěn duō xuéxiào.",vi:"Quận này có rất nhiều trường học."}},
+    {hz:"市区",py:"shìqū",hv:"thị khu",vi:"nội thành",pos:"danh từ",ex:{hz:"市区里人很多。",py:"Shìqū lǐ rén hěn duō.",vi:"Trong nội thành rất đông người."}},
+    {hz:"通",py:"tōng",hv:"thông",vi:"thông tới, dẫn đến",pos:"động từ / tính từ / lượng từ",ex:{hz:"这条路通到学校。",py:"Zhè tiáo lù tōng dào xuéxiào.",vi:"Con đường này dẫn đến trường học."}},
+    {hz:"西部",py:"xībù",hv:"tây bộ",vi:"miền Tây, phía tây",pos:"danh từ",ex:{hz:"城市的西部有很多工厂。",py:"Chéngshì de xībù yǒu hěn duō gōngchǎng.",vi:"Phía tây thành phố có rất nhiều nhà máy."}},
+    {hz:"亚洲",py:"Yàzhōu",hv:"Á châu",vi:"châu Á",pos:"danh từ",ex:{hz:"中国是亚洲的国家。",py:"Zhōngguó shì Yàzhōu de guójiā.",vi:"Trung Quốc là một nước châu Á."}},
+    {hz:"之间",py:"zhījiān",hv:"chi gian",vi:"giữa",pos:"danh từ",ex:{hz:"这两个城市之间有一条河。",py:"Zhè liǎng ge chéngshì zhījiān yǒu yì tiáo hé.",vi:"Giữa hai thành phố này có một con sông."}}
+  ]
+},
+{
+  id:114, v3:14, title:"天气与自然", pinyin:"Tiānqì yǔ zìrán", vi:"Thời tiết & thiên nhiên", gram:[], read:[],
+  vocab:[
+    {hz:"吹",py:"chuī",hv:"xuy",vi:"thổi; khoác lác",pos:"động từ",ex:{hz:"风把叶子吹下来了。",py:"Fēng bǎ yèzi chuī xiàlái le.",vi:"Gió thổi rụng lá cây rồi."}},
+    {hz:"大自然",py:"dàzìrán",hv:"đại tự nhiên",vi:"thiên nhiên",pos:"danh từ",ex:{hz:"我喜欢大自然。",py:"Wǒ xǐhuan dàzìrán.",vi:"Tôi thích thiên nhiên."}},
+    {hz:"低温",py:"dīwēn",hv:"đê ôn",vi:"nhiệt độ thấp",pos:"danh từ",ex:{hz:"低温对植物不好。",py:"Dīwēn duì zhíwù bù hǎo.",vi:"Nhiệt độ thấp không tốt cho cây cối."}},
+    {hz:"低于",py:"dīyú",hv:"đê vu",vi:"thấp hơn",pos:"động từ",ex:{hz:"今天的气温低于昨天。",py:"Jīntiān de qìwēn dīyú zuótiān.",vi:"Nhiệt độ hôm nay thấp hơn hôm qua."}},
+    {hz:"高温",py:"gāowēn",hv:"cao ôn",vi:"nhiệt độ cao, nắng nóng",pos:"danh từ",ex:{hz:"今天高温，少出门。",py:"Jīntiān gāowēn, shǎo chūmén.",vi:"Hôm nay nắng nóng, hạn chế ra ngoài."}},
+    {hz:"高于",py:"gāoyú",hv:"cao vu",vi:"cao hơn",pos:"động từ",ex:{hz:"今天的气温高于昨天。",py:"Jīntiān de qìwēn gāoyú zuótiān.",vi:"Nhiệt độ hôm nay cao hơn hôm qua."}},
+    {hz:"寒冷",py:"hánlěng",hv:"hàn lãnh",vi:"giá lạnh, rét",pos:"tính từ",ex:{hz:"北方的冬天非常寒冷。",py:"Běifāng de dōngtiān fēicháng hánlěng.",vi:"Mùa đông miền Bắc vô cùng giá lạnh."}},
+    {hz:"环保",py:"huánbǎo",hv:"hoàn bảo",vi:"bảo vệ môi trường",pos:"danh từ / tính từ",ex:{hz:"大家要重视环保。",py:"Dàjiā yào zhòngshì huánbǎo.",vi:"Mọi người cần coi trọng việc bảo vệ môi trường."}},
+    {hz:"江",py:"jiāng",hv:"giang",vi:"sông lớn",pos:"danh từ",ex:{hz:"这条江的水很干净。",py:"Zhè tiáo jiāng de shuǐ hěn gānjìng.",vi:"Nước con sông này rất sạch."}},
+    {hz:"降",py:"jiàng",hv:"giáng",vi:"giảm xuống, hạ",pos:"động từ",ex:{hz:"气温降了很多。",py:"Qìwēn jiàngle hěn duō.",vi:"Nhiệt độ đã giảm nhiều."}},
+    {hz:"降温",py:"jiàngwēn",hv:"giáng ôn",vi:"giảm nhiệt độ, trời trở lạnh",pos:"động từ",ex:{hz:"明天天气会降温。",py:"Míngtiān tiānqì huì jiàngwēn.",vi:"Ngày mai trời sẽ trở lạnh."}},
+    {hz:"零下",py:"líng xià",hv:"linh hạ",vi:"âm (dưới 0 độ)",pos:"cụm từ",ex:{hz:"今天气温是零下十摄氏度。",py:"Jīntiān qìwēn shì língxià shí shèshìdù.",vi:"Nhiệt độ hôm nay là âm mười độ C."}},
+    {hz:"流",py:"liú",hv:"lưu",vi:"chảy",pos:"động từ",ex:{hz:"河水慢慢流着。",py:"Héshuǐ mànmàn liúzhe.",vi:"Nước sông chảy chầm chậm."}},
+    {hz:"落",py:"luò",hv:"lạc",vi:"rơi, rụng",pos:"động từ",ex:{hz:"叶子从树上落下来。",py:"Yèzi cóng shù shàng luò xiàlái.",vi:"Lá cây từ trên cây rụng xuống."}},
+    {hz:"美",py:"měi",hv:"mỹ",vi:"đẹp",pos:"tính từ",ex:{hz:"这里的风景真美。",py:"Zhèlǐ de fēngjǐng zhēn měi.",vi:"Phong cảnh ở đây thật đẹp."}},
+    {hz:"气温",py:"qìwēn",hv:"khí ôn",vi:"nhiệt độ không khí",pos:"danh từ",ex:{hz:"今天的气温很低。",py:"Jīntiān de qìwēn hěn dī.",vi:"Nhiệt độ hôm nay rất thấp."}},
+    {hz:"全球",py:"quánqiú",hv:"toàn cầu",vi:"toàn cầu",pos:"danh từ",ex:{hz:"这是一个全球问题。",py:"Zhè shì yí ge quánqiú wèntí.",vi:"Đây là một vấn đề toàn cầu."}},
+    {hz:"少见",py:"shǎojiàn",hv:"thiểu kiến",vi:"hiếm thấy",pos:"tính từ",ex:{hz:"这种花在城市里很少见。",py:"Zhè zhǒng huā zài chéngshì lǐ hěn shǎojiàn.",vi:"Loại hoa này rất hiếm thấy trong thành phố."}},
+    {hz:"摄氏度",py:"shèshìdù",hv:"nhiếp thị độ",vi:"độ C",pos:"lượng từ",ex:{hz:"今天气温是三十摄氏度。",py:"Jīntiān qìwēn shì sānshí shèshìdù.",vi:"Nhiệt độ hôm nay là ba mươi độ C."}},
+    {hz:"树林",py:"shùlín",hv:"thụ lâm",vi:"rừng cây",pos:"danh từ",ex:{hz:"树林里有很多鸟。",py:"Shùlín lǐ yǒu hěn duō niǎo.",vi:"Trong rừng cây có rất nhiều chim."}},
+    {hz:"土",py:"tǔ",hv:"thổ",vi:"đất",pos:"danh từ / tính từ",ex:{hz:"种花需要好的土。",py:"Zhòng huā xūyào hǎo de tǔ.",vi:"Trồng hoa cần đất tốt."}},
+    {hz:"闻",py:"wén",hv:"văn",vi:"ngửi",pos:"động từ",note:"Hán Việt “văn” (nghe) như trong 新闻, nhưng khi là động từ dùng riêng thì nghĩa là <b>ngửi</b>.",ex:{hz:"他闻到了花的香味。",py:"Tā wéndàole huā de xiāngwèi.",vi:"Anh ấy ngửi thấy mùi thơm của hoa."}},
+    {hz:"下降",py:"xiàjiàng",hv:"hạ giáng",vi:"hạ xuống, giảm sút",pos:"động từ",ex:{hz:"今天的气温下降了很多。",py:"Jīntiān de qìwēn xiàjiàngle hěn duō.",vi:"Nhiệt độ hôm nay đã hạ xuống nhiều."}},
+    {hz:"鲜花",py:"xiānhuā",hv:"tiên hoa",vi:"hoa tươi",pos:"danh từ",ex:{hz:"他送给妈妈很多鲜花。",py:"Tā sòng gěi māma hěn duō xiānhuā.",vi:"Anh ấy tặng mẹ rất nhiều hoa tươi."}},
+    {hz:"熊",py:"xióng",hv:"hùng",vi:"con gấu",pos:"danh từ",ex:{hz:"动物园里有一只熊。",py:"Dòngwùyuán lǐ yǒu yì zhī xióng.",vi:"Trong vườn thú có một con gấu."}},
+    {hz:"种",py:"zhòng",hv:"chủng",vi:"trồng",pos:"động từ",note:"Đọc <b>zhòng</b> = trồng; đọc <b>zhǒng</b> = loại (lượng từ).",ex:{hz:"奶奶在院子里种花。",py:"Nǎinai zài yuànzi lǐ zhòng huā.",vi:"Bà trồng hoa trong sân."}}
+  ]
+},
+{
+  id:115, v3:15, title:"文化艺术", pinyin:"Wénhuà yìshù", vi:"Văn hóa & nghệ thuật", gram:[], read:[],
+  vocab:[
+    {hz:"读者",py:"dúzhě",hv:"độc giả",vi:"độc giả, bạn đọc",pos:"danh từ",ex:{hz:"这份报纸的读者很多。",py:"Zhè fèn bàozhǐ de dúzhě hěn duō.",vi:"Tờ báo này có rất nhiều độc giả."}},
+    {hz:"多样",py:"duōyàng",hv:"đa dạng",vi:"đa dạng",pos:"tính từ",ex:{hz:"这个城市的文化很多样。",py:"Zhège chéngshì de wénhuà hěn duōyàng.",vi:"Văn hóa của thành phố này rất đa dạng."}},
+    {hz:"幅",py:"fú",hv:"bức",vi:"(lượng từ) bức (tranh)",pos:"lượng từ",ex:{hz:"教室里挂着两幅画。",py:"Jiàoshì lǐ guàzhe liǎng fú huà.",vi:"Trong lớp học treo hai bức tranh."}},
+    {hz:"钢琴",py:"gāngqín",hv:"cương cầm",vi:"đàn piano",pos:"danh từ",ex:{hz:"妹妹每天练钢琴。",py:"Mèimei měitiān liàn gāngqín.",vi:"Em gái ngày nào cũng luyện piano."}},
+    {hz:"歌声",py:"gēshēng",hv:"ca thanh",vi:"tiếng hát",pos:"danh từ",ex:{hz:"她的歌声很好听。",py:"Tā de gēshēng hěn hǎotīng.",vi:"Tiếng hát của cô ấy rất hay."}},
+    {hz:"歌手",py:"gēshǒu",hv:"ca thủ",vi:"ca sĩ",pos:"danh từ",ex:{hz:"这位歌手很有名。",py:"Zhè wèi gēshǒu hěn yǒumíng.",vi:"Ca sĩ này rất nổi tiếng."}},
+    {hz:"红包",py:"hóngbāo",hv:"hồng bao",vi:"bao lì xì",pos:"danh từ",ex:{hz:"过年孩子收到红包。",py:"Guònián háizi shōudào hóngbāo.",vi:"Tết đến trẻ em được nhận lì xì."}},
+    {hz:"话剧",py:"huàjù",hv:"thoại kịch",vi:"kịch nói",pos:"danh từ",ex:{hz:"学校有一场话剧。",py:"Xuéxiào yǒu yì chǎng huàjù.",vi:"Trường có một buổi diễn kịch nói."}},
+    {hz:"获奖",py:"huòjiǎng",hv:"hoạch tưởng",vi:"đoạt giải, được giải",pos:"động từ",ex:{hz:"他的作品获奖了。",py:"Tā de zuòpǐn huòjiǎng le.",vi:"Tác phẩm của anh ấy đã đoạt giải."}},
+    {hz:"举行",py:"jǔxíng",hv:"cử hành",vi:"tổ chức, cử hành",pos:"động từ",ex:{hz:"明天举行毕业考试。",py:"Míngtiān jǔxíng bìyè kǎoshì.",vi:"Ngày mai tổ chức thi tốt nghiệp."}},
+    {hz:"剧院",py:"jùyuàn",hv:"kịch viện",vi:"nhà hát",pos:"danh từ",ex:{hz:"剧院里坐满了观众。",py:"Jùyuàn lǐ zuòmǎnle guānzhòng.",vi:"Nhà hát chật kín khán giả."}},
+    {hz:"琴",py:"qín",hv:"cầm",vi:"đàn (piano, violin…)",pos:"danh từ",ex:{hz:"妹妹在学弹琴。",py:"Mèimei zài xué tán qín.",vi:"Em gái đang học đàn."}},
+    {hz:"庆祝",py:"qìngzhù",hv:"khánh chúc",vi:"chúc mừng, ăn mừng",pos:"động từ",ex:{hz:"大家庆祝考试成功。",py:"Dàjiā qìngzhù kǎoshì chénggōng.",vi:"Mọi người ăn mừng thi cử thành công."}},
+    {hz:"首",py:"shǒu",hv:"thủ",vi:"(lượng từ) bài (hát, thơ)",pos:"lượng từ",ex:{hz:"这首歌很好听。",py:"Zhè shǒu gē hěn hǎotīng.",vi:"Bài hát này rất hay."}},
+    {hz:"弹",py:"tán",hv:"đàn",vi:"chơi, gảy (đàn)",pos:"động từ",ex:{hz:"他每天弹一个小时钢琴。",py:"Tā měitiān tán yí ge xiǎoshí gāngqín.",vi:"Mỗi ngày anh ấy chơi piano một tiếng."}},
+    {hz:"文字",py:"wénzì",hv:"văn tự",vi:"chữ viết",pos:"danh từ",ex:{hz:"中国的文字有很长的历史。",py:"Zhōngguó de wénzì yǒu hěn cháng de lìshǐ.",vi:"Chữ viết của Trung Quốc có lịch sử rất lâu đời."}},
+    {hz:"吸引",py:"xīyǐn",hv:"hấp dẫn",vi:"thu hút, hấp dẫn",pos:"động từ",ex:{hz:"这个演出吸引了很多观众。",py:"Zhège yǎnchū xīyǐnle hěn duō guānzhòng.",vi:"Buổi biểu diễn này đã thu hút rất nhiều khán giả."}},
+    {hz:"演",py:"yǎn",hv:"diễn",vi:"diễn, đóng (vai)",pos:"động từ",ex:{hz:"他在话剧中演医生。",py:"Tā zài huàjù zhōng yǎn yīshēng.",vi:"Anh ấy đóng vai bác sĩ trong vở kịch nói."}},
+    {hz:"演唱",py:"yǎnchàng",hv:"diễn xướng",vi:"biểu diễn ca hát, trình bày (bài hát)",pos:"động từ",ex:{hz:"歌手在台上演唱新歌。",py:"Gēshǒu zài tái shàng yǎnchàng xīn gē.",vi:"Ca sĩ biểu diễn bài hát mới trên sân khấu."}},
+    {hz:"月饼",py:"yuèbing",hv:"nguyệt bính",vi:"bánh trung thu",pos:"danh từ",ex:{hz:"过节的时候大家吃月饼。",py:"Guòjié de shíhou dàjiā chī yuèbǐng.",vi:"Vào dịp lễ mọi người ăn bánh trung thu."}},
+    {hz:"作品",py:"zuòpǐn",hv:"tác phẩm",vi:"tác phẩm",pos:"danh từ",ex:{hz:"这位作家的作品很有名。",py:"Zhè wèi zuòjiā de zuòpǐn hěn yǒumíng.",vi:"Tác phẩm của nhà văn này rất nổi tiếng."}}
+  ]
+},
+{
+  id:116, v3:16, title:"体育比赛", pinyin:"Tǐyù bǐsài", vi:"Thể thao & thi đấu", gram:[], read:[],
+  vocab:[
+    {hz:"参赛",py:"cānsài",hv:"tham tái",vi:"tham gia thi đấu, dự thi",pos:"động từ",ex:{hz:"很多学生报名参赛。",py:"Hěn duō xuéshēng bàomíng cānsài.",vi:"Rất nhiều học sinh đăng ký dự thi."}},
+    {hz:"操场",py:"cāochǎng",hv:"thao trường",vi:"sân tập, sân vận động (trường học)",pos:"danh từ",ex:{hz:"学生在操场上跑步。",py:"Xuéshēng zài cāochǎng shàng pǎobù.",vi:"Học sinh đang chạy bộ trên sân tập."}},
+    {hz:"打败",py:"dǎbài",hv:"đả bại",vi:"đánh bại",pos:"động từ",ex:{hz:"我们队打败了他们队。",py:"Wǒmen duì dǎbàile tāmen duì.",vi:"Đội chúng tôi đã đánh bại đội họ."}},
+    {hz:"大赛",py:"dàsài",hv:"đại tái",vi:"cuộc thi lớn",pos:"danh từ",ex:{hz:"他参加了汉语大赛。",py:"Tā cānjiāle Hànyǔ dàsài.",vi:"Bạn ấy đã tham gia cuộc thi tiếng Trung."}},
+    {hz:"队",py:"duì",hv:"đội",vi:"đội; hàng (người)",pos:"danh từ / lượng từ",ex:{hz:"我们队赢了这场比赛。",py:"Wǒmen duì yíngle zhè chǎng bǐsài.",vi:"Đội chúng tôi đã thắng trận này."}},
+    {hz:"队员",py:"duìyuán",hv:"đội viên",vi:"thành viên đội, cầu thủ",pos:"danh từ",ex:{hz:"每个队员都很努力。",py:"Měi ge duìyuán dōu hěn nǔlì.",vi:"Mỗi thành viên trong đội đều rất cố gắng."}},
+    {hz:"队长",py:"duìzhǎng",hv:"đội trưởng",vi:"đội trưởng",pos:"danh từ",note:"长 ở đây đọc <b>zhǎng</b> (trưởng), không đọc cháng.",ex:{hz:"队长安排大家练习。",py:"Duìzhǎng ānpái dàjiā liànxí.",vi:"Đội trưởng sắp xếp cho mọi người luyện tập."}},
+    {hz:"观看",py:"guānkàn",hv:"quan khán",vi:"xem, theo dõi (trận đấu, biểu diễn)",pos:"động từ",ex:{hz:"我们观看了这场比赛。",py:"Wǒmen guānkànle zhè chǎng bǐsài.",vi:"Chúng tôi đã xem trận đấu này."}},
+    {hz:"加入",py:"jiārù",hv:"gia nhập",vi:"gia nhập, tham gia",pos:"động từ",ex:{hz:"他加入了学校的球队。",py:"Tā jiārùle xuéxiào de qiúduì.",vi:"Bạn ấy đã gia nhập đội bóng của trường."}},
+    {hz:"加油",py:"jiāyóu",hv:"gia du",vi:"cố lên, cổ vũ; đổ xăng",pos:"động từ",ex:{hz:"比赛前大家互相加油。",py:"Bǐsài qián dàjiā hùxiāng jiāyóu.",vi:"Trước trận đấu mọi người cổ vũ lẫn nhau."}},
+    {hz:"健身",py:"jiànshēn",hv:"kiện thân",vi:"tập gym, rèn luyện thể hình",pos:"động từ",ex:{hz:"他每周去健身房三次。",py:"Tā měi zhōu qù jiànshēnfáng sān cì.",vi:"Mỗi tuần anh ấy đi phòng tập ba lần."}},
+    {hz:"健身房",py:"jiànshēnfáng",hv:"kiện thân phòng",vi:"phòng gym",pos:"danh từ",ex:{hz:"这个小区有健身房。",py:"Zhège xiǎoqū yǒu jiànshēnfáng.",vi:"Khu chung cư này có phòng gym."}},
+    {hz:"奖",py:"jiǎng",hv:"tưởng",vi:"giải thưởng; thưởng",pos:"danh từ / động từ",ex:{hz:"他在比赛中得了奖。",py:"Tā zài bǐsài zhōng déle jiǎng.",vi:"Anh ấy đã giành được giải trong cuộc thi."}},
+    {hz:"教练",py:"jiàoliàn",hv:"giáo luyện",vi:"huấn luyện viên",pos:"danh từ",ex:{hz:"教练教我们游泳。",py:"Jiàoliàn jiāo wǒmen yóuyǒng.",vi:"Huấn luyện viên dạy chúng tôi bơi."}},
+    {hz:"排球",py:"páiqiú",hv:"bài cầu",vi:"bóng chuyền",pos:"danh từ",ex:{hz:"他们周末去打排球。",py:"Tāmen zhōumò qù dǎ páiqiú.",vi:"Cuối tuần họ đi chơi bóng chuyền."}},
+    {hz:"球队",py:"qiúduì",hv:"cầu đội",vi:"đội bóng",pos:"danh từ",ex:{hz:"这个球队昨天赢了。",py:"Zhège qiúduì zuótiān yíngle.",vi:"Đội bóng này hôm qua đã thắng."}},
+    {hz:"球迷",py:"qiúmí",hv:"cầu mê",vi:"người hâm mộ bóng (đá, rổ…)",pos:"danh từ",ex:{hz:"他是这个球队的球迷。",py:"Tā shì zhège qiúduì de qiúmí.",vi:"Anh ấy là người hâm mộ của đội bóng này."}},
+    {hz:"赢得",py:"yíngdé",hv:"doanh đắc",vi:"giành được, chiếm được",pos:"động từ",ex:{hz:"他赢得了大家的支持。",py:"Tā yíngdéle dàjiā de zhīchí.",vi:"Anh ấy đã giành được sự ủng hộ của mọi người."}},
+    {hz:"暂停",py:"zàntíng",hv:"tạm đình",vi:"tạm dừng",pos:"động từ",ex:{hz:"比赛暂停了十分钟。",py:"Bǐsài zàntíngle shí fēnzhōng.",vi:"Trận đấu tạm dừng mười phút."}}
+  ]
+},
+{
+  id:117, v3:17, title:"时间", pinyin:"Shíjiān", vi:"Thời gian", gram:[], read:[],
+  vocab:[
+    {hz:"迟",py:"chí",hv:"trì",vi:"muộn, trễ",pos:"tính từ",ex:{hz:"今天他来得很迟。",py:"Jīntiān tā lái de hěn chí.",vi:"Hôm nay anh ấy đến rất muộn."}},
+    {hz:"到来",py:"dàolái",hv:"đáo lai",vi:"đến, tới (sự đến)",pos:"động từ",ex:{hz:"秋天的到来让大家很高兴。",py:"Qiūtiān de dàolái ràng dàjiā hěn gāoxìng.",vi:"Mùa thu đến làm mọi người rất vui."}},
+    {hz:"等到",py:"děngdào",hv:"đẳng đáo",vi:"đợi đến khi",pos:"giới từ",ex:{hz:"等到放假，我们就去旅游。",py:"Děngdào fàngjià, wǒmen jiù qù lǚyóu.",vi:"Đợi đến kỳ nghỉ, chúng ta sẽ đi du lịch."}},
+    {hz:"定",py:"dìng",hv:"định",vi:"định, ấn định, quyết định",pos:"động từ",ex:{hz:"我们定在星期天见面。",py:"Wǒmen dìng zài xīngqītiān jiànmiàn.",vi:"Chúng tôi hẹn gặp nhau vào Chủ nhật."}},
+    {hz:"及时",py:"jíshí",hv:"cập thời",vi:"kịp thời",pos:"tính từ / phó từ",ex:{hz:"问题得到了及时解决。",py:"Wèntí dédàole jíshí jiějué.",vi:"Vấn đề đã được giải quyết kịp thời."}},
+    {hz:"假日",py:"jiàrì",hv:"giá nhật",vi:"ngày nghỉ",pos:"danh từ",ex:{hz:"假日里我们去看电影。",py:"Jiàrì lǐ wǒmen qù kàn diànyǐng.",vi:"Ngày nghỉ chúng tôi đi xem phim."}},
+    {hz:"节假日",py:"jiéjiàrì",hv:"tiết giá nhật",vi:"ngày lễ và ngày nghỉ",pos:"danh từ",ex:{hz:"节假日大家喜欢出游。",py:"Jiéjiàrì dàjiā xǐhuan chūyóu.",vi:"Ngày lễ và ngày nghỉ mọi người thích đi chơi."}},
+    {hz:"今后",py:"jīnhòu",hv:"kim hậu",vi:"từ nay về sau",pos:"danh từ",ex:{hz:"今后我要更加努力。",py:"Jīnhòu wǒ yào gèngjiā nǔlì.",vi:"Từ nay về sau tôi phải cố gắng hơn."}},
+    {hz:"末",py:"mò",hv:"mạt",vi:"cuối (tháng, năm…)",pos:"danh từ",ex:{hz:"他打算月末去旅行。",py:"Tā dǎsuàn yuèmò qù lǚxíng.",vi:"Anh ấy định cuối tháng đi du lịch."}},
+    {hz:"目前",py:"mùqián",hv:"mục tiền",vi:"hiện nay, hiện tại",pos:"danh từ",ex:{hz:"目前他在中国学习。",py:"Mùqián tā zài Zhōngguó xuéxí.",vi:"Hiện nay anh ấy đang học ở Trung Quốc."}},
+    {hz:"年底",py:"niándǐ",hv:"niên để",vi:"cuối năm",pos:"danh từ",ex:{hz:"年底大家都很忙。",py:"Niándǐ dàjiā dōu hěn máng.",vi:"Cuối năm ai cũng rất bận."}},
+    {hz:"前后",py:"qiánhòu",hv:"tiền hậu",vi:"trước và sau; khoảng (thời gian)",pos:"danh từ",ex:{hz:"考试前后他都很紧张。",py:"Kǎoshì qiánhòu tā dōu hěn jǐnzhāng.",vi:"Trước và sau kỳ thi bạn ấy đều rất căng thẳng."}},
+    {hz:"日期",py:"rìqī",hv:"nhật kỳ",vi:"ngày tháng",pos:"danh từ",ex:{hz:"请在表格上写日期。",py:"Qǐng zài biǎogé shàng xiě rìqī.",vi:"Vui lòng ghi ngày tháng vào biểu mẫu."}},
+    {hz:"时间表",py:"shíjiānbiǎo",hv:"thời gian biểu",vi:"thời gian biểu, lịch trình",pos:"danh từ",ex:{hz:"这个星期的时间表很满。",py:"Zhège xīngqī de shíjiānbiǎo hěn mǎn.",vi:"Lịch trình tuần này kín lắm rồi."}},
+    {hz:"暑假",py:"shǔjià",hv:"thử giá",vi:"kỳ nghỉ hè",pos:"danh từ",ex:{hz:"暑假我去了海边。",py:"Shǔjià wǒ qùle hǎibiān.",vi:"Kỳ nghỉ hè tôi đã đi biển."}},
+    {hz:"眼前",py:"yǎnqián",hv:"nhãn tiền",vi:"trước mắt",pos:"danh từ",ex:{hz:"眼前的问题要马上解决。",py:"Yǎnqián de wèntí yào mǎshàng jiějué.",vi:"Vấn đề trước mắt phải giải quyết ngay."}},
+    {hz:"夜",py:"yè",hv:"dạ",vi:"đêm",pos:"danh từ / lượng từ",ex:{hz:"这座城市白天很热闹，夜里很安静。",py:"Zhè zuò chéngshì báitiān hěn rènao, yè lǐ hěn ānjìng.",vi:"Thành phố này ban ngày rất nhộn nhịp, ban đêm rất yên tĩnh."}},
+    {hz:"一生",py:"yìshēng",hv:"nhất sinh",vi:"cả đời",pos:"danh từ",ex:{hz:"他一生都在学校工作。",py:"Tā yìshēng dōu zài xuéxiào gōngzuò.",vi:"Cả đời ông ấy làm việc ở trường học."}},
+    {hz:"以内",py:"yǐnèi",hv:"dĩ nội",vi:"trong vòng, trong khoảng",pos:"danh từ",ex:{hz:"请在一小时以内完成作业。",py:"Qǐng zài yì xiǎoshí yǐnèi wánchéng zuòyè.",vi:"Hãy hoàn thành bài tập trong vòng một tiếng."}},
+    {hz:"月份",py:"yuèfèn",hv:"nguyệt phần",vi:"tháng",pos:"danh từ",ex:{hz:"这是一年中最好的月份。",py:"Zhè shì yì nián zhōng zuì hǎo de yuèfèn.",vi:"Đây là tháng đẹp nhất trong năm."}},
+    {hz:"早晨",py:"zǎochen",hv:"tảo thần",vi:"sáng sớm",pos:"danh từ",ex:{hz:"早晨的空气很新鲜。",py:"Zǎochén de kōngqì hěn xīnxiān.",vi:"Không khí sáng sớm rất trong lành."}},
+    {hz:"整",py:"zhěng",hv:"chỉnh",vi:"cả, trọn; đúng",pos:"tính từ",ex:{hz:"他花了整个星期准备考试。",py:"Tā huāle zhěnggè xīngqī zhǔnbèi kǎoshì.",vi:"Anh ấy mất cả một tuần để chuẩn bị thi."}},
+    {hz:"之后",py:"zhīhòu",hv:"chi hậu",vi:"sau khi, sau đó",pos:"danh từ",ex:{hz:"考试之后我们去庆祝。",py:"Kǎoshì zhīhòu wǒmen qù qìngzhù.",vi:"Sau kỳ thi chúng tôi đi ăn mừng."}},
+    {hz:"之前",py:"zhīqián",hv:"chi tiền",vi:"trước khi, trước đó",pos:"danh từ",ex:{hz:"吃饭之前要洗手。",py:"Chīfàn zhīqián yào xǐshǒu.",vi:"Trước khi ăn cơm phải rửa tay."}},
+    {hz:"最终",py:"zuìzhōng",hv:"tối chung",vi:"cuối cùng, sau cùng",pos:"danh từ",ex:{hz:"他们最终决定坐火车去。",py:"Tāmen zuìzhōng juédìng zuò huǒchē qù.",vi:"Cuối cùng họ quyết định đi bằng tàu hỏa."}}
+  ]
+},
+{
+  id:118, v3:18, title:"数量", pinyin:"Shùliàng", vi:"Số lượng & lượng từ", gram:[], read:[],
+  vocab:[
+    {hz:"不够",py:"búgòu",hv:"bất cú",vi:"không đủ",pos:"động từ / phó từ",ex:{hz:"这个月的钱不够用了。",py:"Zhège yuè de qián búgòu yòng le.",vi:"Tiền tháng này không đủ tiêu nữa rồi."}},
+    {hz:"步",py:"bù",hv:"bộ",vi:"bước (chân)",pos:"danh từ",ex:{hz:"请往前走两步。",py:"Qǐng wǎng qián zǒu liǎng bù.",vi:"Mời bước lên phía trước hai bước."}},
+    {hz:"部",py:"bù",hv:"bộ",vi:"(lượng từ) chiếc, bộ (phim, điện thoại, tác phẩm); bộ phận",pos:"danh từ / lượng từ",ex:{hz:"我买了两部手机。",py:"Wǒ mǎile liǎng bù shǒujī.",vi:"Tôi đã mua hai chiếc điện thoại."}},
+    {hz:"大大",py:"dàdà",hv:"đại đại",vi:"rất nhiều, một cách đáng kể",pos:"phó từ",ex:{hz:"他的帮助大大方便了我们。",py:"Tā de bāngzhù dàdà fāngbiànle wǒmen.",vi:"Sự giúp đỡ của anh ấy đã tạo thuận lợi rất nhiều cho chúng tôi."}},
+    {hz:"大量",py:"dàliàng",hv:"đại lượng",vi:"số lượng lớn, rất nhiều",pos:"tính từ",ex:{hz:"图书馆里有大量的书。",py:"Túshūguǎn lǐ yǒu dàliàng de shū.",vi:"Trong thư viện có rất nhiều sách."}},
+    {hz:"道",py:"dào",hv:"đạo",vi:"(lượng từ) câu, món (đề bài, món ăn); con đường",pos:"danh từ / lượng từ",ex:{hz:"这是一道很难的题。",py:"Zhè shì yí dào hěn nán de tí.",vi:"Đây là một câu hỏi rất khó."}},
+    {hz:"顿",py:"dùn",hv:"đốn",vi:"(lượng từ) bữa; trận (mắng)",pos:"lượng từ / động từ",ex:{hz:"我们每天吃三顿饭。",py:"Wǒmen měitiān chī sān dùn fàn.",vi:"Mỗi ngày chúng tôi ăn ba bữa cơm."}},
+    {hz:"多数",py:"duōshù",hv:"đa số",vi:"đa số, phần lớn",pos:"danh từ",ex:{hz:"多数学生都通过了考试。",py:"Duōshù xuéshēng dōu tōngguòle kǎoshì.",vi:"Đa số học sinh đều đã thi đỗ."}},
+    {hz:"分为",py:"fēnwéi",hv:"phân vi",vi:"chia thành",pos:"động từ",ex:{hz:"学生分为四个小组。",py:"Xuéshēng fēnwéi sì ge xiǎozǔ.",vi:"Học sinh được chia thành bốn nhóm."}},
+    {hz:"各个",py:"gègè",hv:"các cá",vi:"từng, các (từng cái một)",pos:"đại từ / phó từ",ex:{hz:"各个城市都很热闹。",py:"Gège chéngshì dōu hěn rènao.",vi:"Thành phố nào cũng rất nhộn nhịp."}},
+    {hz:"共",py:"gòng",hv:"cộng",vi:"tổng cộng, cả thảy",pos:"phó từ",ex:{hz:"全班共有三十个人。",py:"Quánbān gòng yǒu sānshí ge rén.",vi:"Cả lớp có tổng cộng ba mươi người."}},
+    {hz:"减",py:"jiǎn",hv:"giảm",vi:"trừ, giảm",pos:"động từ",ex:{hz:"十减四还剩六。",py:"Shí jiǎn sì hái shèng liù.",vi:"Mười trừ bốn còn sáu."}},
+    {hz:"仅",py:"jǐn",hv:"cận",vi:"chỉ, vẻn vẹn",pos:"phó từ",ex:{hz:"他仅用一小时就完成了。",py:"Tā jǐn yòng yì xiǎoshí jiù wánchéng le.",vi:"Anh ấy chỉ mất một tiếng đã hoàn thành."}},
+    {hz:"克",py:"kè",hv:"khắc",vi:"gam",pos:"lượng từ",ex:{hz:"这个苹果重三百克。",py:"Zhège píngguǒ zhòng sānbǎi kè.",vi:"Quả táo này nặng ba trăm gam."}},
+    {hz:"两",py:"liǎng",hv:"lưỡng",vi:"vài, đôi (số ước chừng)",pos:"lượng từ",ex:{hz:"这件事过两天再说吧。",py:"Zhè jiàn shì guò liǎng tiān zài shuō ba.",vi:"Chuyện này để vài hôm nữa hãy nói."}},
+    {hz:"列",py:"liè",hv:"liệt",vi:"liệt kê, xếp thành hàng; (lượng từ) đoàn (tàu)",pos:"động từ / lượng từ",ex:{hz:"请把名字列在纸上。",py:"Qǐng bǎ míngzi liè zài zhǐ shàng.",vi:"Hãy liệt kê tên ra giấy."}},
+    {hz:"期",py:"qī",hv:"kỳ",vi:"(lượng từ) kỳ, số (tạp chí)",pos:"lượng từ",ex:{hz:"这是本杂志的第三期。",py:"Zhè shì běn zázhì de dì-sān qī.",vi:"Đây là số thứ ba của tạp chí này."}},
+    {hz:"千克",py:"qiānkè",hv:"thiên khắc",vi:"ki-lô-gam",pos:"lượng từ",ex:{hz:"我买了两千克苹果。",py:"Wǒ mǎile liǎng qiānkè píngguǒ.",vi:"Tôi đã mua hai ki-lô-gam táo."}},
+    {hz:"全",py:"quán",hv:"toàn",vi:"toàn bộ, cả",pos:"tính từ / phó từ",ex:{hz:"全家都去公园了。",py:"Quán jiā dōu qù gōngyuán le.",vi:"Cả nhà đều đi công viên rồi."}},
+    {hz:"缺",py:"quē",hv:"khuyết",vi:"thiếu",pos:"động từ",ex:{hz:"他还缺一本书。",py:"Tā hái quē yì běn shū.",vi:"Anh ấy còn thiếu một quyển sách."}},
+    {hz:"人数",py:"rénshù",hv:"nhân số",vi:"số người",pos:"danh từ",ex:{hz:"参加比赛的人数很多。",py:"Cānjiā bǐsài de rénshù hěn duō.",vi:"Số người tham gia thi đấu rất đông."}},
+    {hz:"稍",py:"shāo",hv:"sảo",vi:"hơi, một chút",pos:"phó từ",ex:{hz:"请稍等一下，他马上来。",py:"Qǐng shāo děng yíxià, tā mǎshàng lái.",vi:"Xin chờ một chút, anh ấy đến ngay."}},
+    {hz:"少数",py:"shǎoshù",hv:"thiểu số",vi:"số ít, thiểu số",pos:"danh từ",ex:{hz:"只有少数人通过了考试。",py:"Zhǐyǒu shǎoshù rén tōngguòle kǎoshì.",vi:"Chỉ có một số ít người thi đỗ."}},
+    {hz:"数",py:"shù",hv:"số",vi:"số, con số",pos:"danh từ / số từ",note:"Đọc <b>shù</b> = con số; đọc <b>shǔ</b> = đếm.",ex:{hz:"请你说一个数。",py:"Qǐng nǐ shuō yí ge shù.",vi:"Mời bạn nói một con số."}},
+    {hz:"现有",py:"xiànyǒu",hv:"hiện hữu",vi:"hiện có",pos:"động từ / tính từ",ex:{hz:"现有学生五十人。",py:"Xiànyǒu xuéshēng wǔshí rén.",vi:"Hiện có năm mươi học sinh."}},
+    {hz:"项",py:"xiàng",hv:"hạng",vi:"(lượng từ) hạng mục, mục",pos:"lượng từ",ex:{hz:"这个工作有三项内容。",py:"Zhège gōngzuò yǒu sān xiàng nèiróng.",vi:"Công việc này có ba hạng mục nội dung."}},
+    {hz:"整个",py:"zhěnggè",hv:"chỉnh cá",vi:"toàn bộ, cả (một cái)",pos:"tính từ",ex:{hz:"整个城市都在庆祝节日。",py:"Zhěnggè chéngshì dōu zài qìngzhù jiérì.",vi:"Cả thành phố đang đón mừng ngày lễ."}}
+  ]
+},
+{
+  id:119, v3:19, title:"常用动词", pinyin:"Chángyòng dòngcí", vi:"Động từ thường dùng", gram:[], read:[],
+  vocab:[
+    {hz:"产生",py:"chǎnshēng",hv:"sản sinh",vi:"nảy sinh, gây ra",pos:"động từ",ex:{hz:"他的话产生了很多误会。",py:"Tā de huà chǎnshēngle hěn duō wùhuì.",vi:"Lời anh ấy đã gây ra nhiều hiểu lầm."}},
+    {hz:"出现",py:"chūxiàn",hv:"xuất hiện",vi:"xuất hiện, nảy sinh",pos:"động từ",ex:{hz:"路上出现了一个问题。",py:"Lùshang chūxiànle yí ge wèntí.",vi:"Trên đường đã xảy ra một vấn đề."}},
+    {hz:"掉",py:"diào",hv:"điệu",vi:"rơi, rụng; mất",pos:"động từ",ex:{hz:"手机掉在地上了。",py:"Shǒujī diào zài dì shàng le.",vi:"Điện thoại rơi xuống đất rồi."}},
+    {hz:"发出",py:"fāchū",hv:"phát xuất",vi:"phát ra, đưa ra",pos:"động từ",ex:{hz:"办公室发出了通知。",py:"Bàngōngshì fāchūle tōngzhī.",vi:"Văn phòng đã ra thông báo."}},
+    {hz:"赶快",py:"gǎnkuài",hv:"cản khoái",vi:"mau, mau lên",pos:"phó từ",ex:{hz:"赶快把作业写完。",py:"Gǎnkuài bǎ zuòyè xiě wán.",vi:"Mau làm xong bài tập đi."}},
+    {hz:"赶上",py:"gǎnshàng",hv:"cản thượng",vi:"gặp phải, đúng lúc; đuổi kịp",pos:"động từ",ex:{hz:"他们赶上了大雨。",py:"Tāmen gǎnshàngle dà yǔ.",vi:"Họ gặp đúng lúc mưa to."}},
+    {hz:"喊",py:"hǎn",hv:"hảm",vi:"gọi to, hét",pos:"động từ",ex:{hz:"他在楼下喊我。",py:"Tā zài lóuxià hǎn wǒ.",vi:"Anh ấy đang gọi tôi ở dưới lầu."}},
+    {hz:"加快",py:"jiākuài",hv:"gia khoái",vi:"tăng tốc, đẩy nhanh",pos:"động từ",ex:{hz:"请加快工作的速度。",py:"Qǐng jiākuài gōngzuò de sùdù.",vi:"Hãy đẩy nhanh tốc độ công việc."}},
+    {hz:"加强",py:"jiāqiáng",hv:"gia cường",vi:"tăng cường",pos:"động từ",ex:{hz:"学校加强了安全管理。",py:"Xuéxiào jiāqiáng le ānquán guǎnlǐ.",vi:"Trường học đã tăng cường quản lý an toàn."}},
+    {hz:"快速",py:"kuàisù",hv:"khoái tốc",vi:"nhanh, tốc độ nhanh",pos:"tính từ",ex:{hz:"他快速地完成了作业。",py:"Tā kuàisù de wánchéngle zuòyè.",vi:"Bạn ấy hoàn thành bài tập một cách nhanh chóng."}},
+    {hz:"拍",py:"pāi",hv:"phách",vi:"vỗ, đập; chụp, quay",pos:"động từ / danh từ",ex:{hz:"孩子们在球场上拍球。",py:"Háizimen zài qiúchǎng shàng pāiqiú.",vi:"Bọn trẻ đang đập bóng trên sân."}},
+    {hz:"排",py:"pái",hv:"bài",vi:"xếp (hàng); hàng, dãy",pos:"động từ / danh từ / lượng từ",ex:{hz:"请按顺序排好队。",py:"Qǐng àn shùnxù páihǎo duì.",vi:"Vui lòng xếp hàng theo thứ tự."}},
+    {hz:"起到",py:"qǐdào",hv:"khởi đáo",vi:"phát huy, có (tác dụng)",pos:"động từ",note:"Thường đi với <b>作用</b>: 起到……的作用.",ex:{hz:"老师的话起到了很大的作用。",py:"Lǎoshī de huà qǐdàole hěn dà de zuòyòng.",vi:"Lời của giáo viên đã có tác dụng rất lớn."}},
+    {hz:"取得",py:"qǔdé",hv:"thủ đắc",vi:"đạt được, giành được",pos:"động từ",ex:{hz:"他在比赛中取得了好成绩。",py:"Tā zài bǐsài zhōng qǔdéle hǎo chéngjì.",vi:"Anh ấy đã đạt thành tích tốt trong cuộc thi."}},
+    {hz:"失去",py:"shīqù",hv:"thất khứ",vi:"mất, đánh mất",pos:"động từ",ex:{hz:"他失去了工作。",py:"Tā shīqùle gōngzuò.",vi:"Anh ấy đã mất việc."}},
+    {hz:"提出",py:"tíchū",hv:"đề xuất",vi:"đưa ra, nêu ra",pos:"động từ",ex:{hz:"他提出了一个好的办法。",py:"Tā tíchūle yí ge hǎo de bànfǎ.",vi:"Anh ấy đã đưa ra một cách hay."}},
+    {hz:"提到",py:"tídào",hv:"đề đáo",vi:"nhắc đến",pos:"động từ",ex:{hz:"他提到了明天的考试。",py:"Tā tídàole míngtiān de kǎoshì.",vi:"Anh ấy có nhắc đến kỳ thi ngày mai."}},
+    {hz:"停止",py:"tíngzhǐ",hv:"đình chỉ",vi:"dừng, ngừng",pos:"động từ",ex:{hz:"请大家停止说话。",py:"Qǐng dàjiā tíngzhǐ shuōhuà.",vi:"Xin mọi người ngừng nói chuyện."}},
+    {hz:"压",py:"yā",hv:"áp",vi:"đè, ép",pos:"động từ",ex:{hz:"书太重，压得他走不动。",py:"Shū tài zhòng, yā de tā zǒu bú dòng.",vi:"Sách nặng quá, đè đến mức anh ấy không đi nổi."}},
+    {hz:"用来",py:"yònglái",hv:"dụng lai",vi:"dùng để",pos:"động từ",ex:{hz:"这个杯子是用来喝水的。",py:"Zhège bēizi shì yònglái hē shuǐ de.",vi:"Cái cốc này dùng để uống nước."}},
+    {hz:"有着",py:"yǒuzhe",hv:"hữu trước",vi:"có, mang (văn viết)",pos:"động từ",ex:{hz:"这个城市有着很多老房子。",py:"Zhège chéngshì yǒuzhe hěn duō lǎo fángzi.",vi:"Thành phố này có rất nhiều ngôi nhà cổ."}},
+    {hz:"远离",py:"yuǎnlí",hv:"viễn ly",vi:"tránh xa, rời xa",pos:"động từ",ex:{hz:"我们要远离危险的地方。",py:"Wǒmen yào yuǎnlí wēixiǎn de dìfang.",vi:"Chúng ta phải tránh xa những nơi nguy hiểm."}},
+    {hz:"增长",py:"zēngzhǎng",hv:"tăng trưởng",vi:"tăng trưởng, tăng lên",pos:"động từ",note:"长 ở đây đọc <b>zhǎng</b>.",ex:{hz:"城市的汽车数量在增长。",py:"Chéngshì de qìchē shùliàng zài zēngzhǎng.",vi:"Số lượng ô tô trong thành phố đang tăng lên."}},
+    {hz:"指出",py:"zhǐchū",hv:"chỉ xuất",vi:"chỉ ra",pos:"động từ",ex:{hz:"老师指出了我的错误。",py:"Lǎoshī zhǐchūle wǒ de cuòwù.",vi:"Giáo viên đã chỉ ra lỗi sai của tôi."}},
+    {hz:"装",py:"zhuāng",hv:"trang",vi:"đựng, chứa; giả vờ",pos:"động từ",ex:{hz:"把水装进瓶子里。",py:"Bǎ shuǐ zhuāng jìn píngzi lǐ.",vi:"Đổ nước vào trong chai."}},
+    {hz:"准",py:"zhǔn",hv:"chuẩn",vi:"cho phép; chuẩn, đúng",pos:"tính từ / phó từ",ex:{hz:"老师准我们提前下课。",py:"Lǎoshī zhǔn wǒmen tíqián xiàkè.",vi:"Giáo viên cho phép chúng tôi tan học sớm."}}
+  ]
+},
+{
+  id:120, v3:20, title:"事物与特点", pinyin:"Shìwù yǔ tèdiǎn", vi:"Sự vật & đặc điểm", gram:[], read:[],
+  vocab:[
+    {hz:"粗",py:"cū",hv:"thô",vi:"to, thô; sơ sài",pos:"tính từ",ex:{hz:"他的胳膊很粗。",py:"Tā de gēbo hěn cū.",vi:"Cánh tay anh ấy rất to."}},
+    {hz:"各种",py:"gèzhǒng",hv:"các chủng",vi:"các loại",pos:"đại từ",ex:{hz:"商店里有各种水果。",py:"Shāngdiàn lǐ yǒu gèzhǒng shuǐguǒ.",vi:"Trong cửa hàng có các loại trái cây."}},
+    {hz:"基本",py:"jīběn",hv:"cơ bản",vi:"cơ bản",pos:"tính từ / phó từ",ex:{hz:"这是我学的基本内容。",py:"Zhè shì wǒ xué de jīběn nèiróng.",vi:"Đây là nội dung cơ bản tôi học."}},
+    {hz:"困难",py:"kùnnan",hv:"khốn nan",vi:"khó khăn",pos:"tính từ / danh từ",ex:{hz:"他遇到了很多困难。",py:"Tā yùdàole hěn duō kùnnan.",vi:"Anh ấy đã gặp rất nhiều khó khăn."}},
+    {hz:"目标",py:"mùbiāo",hv:"mục tiêu",vi:"mục tiêu",pos:"danh từ",ex:{hz:"我的目标是学会汉语。",py:"Wǒ de mùbiāo shì xuéhuì Hànyǔ.",vi:"Mục tiêu của tôi là học được tiếng Trung."}},
+    {hz:"普通",py:"pǔtōng",hv:"phổ thông",vi:"bình thường, phổ thông",pos:"tính từ",ex:{hz:"这是一个普通的城市。",py:"Zhè shì yí ge pǔtōng de chéngshì.",vi:"Đây là một thành phố bình thường."}},
+    {hz:"巧",py:"qiǎo",hv:"xảo",vi:"khéo; trùng hợp",pos:"tính từ",ex:{hz:"真巧，我们又见面了。",py:"Zhēn qiǎo, wǒmen yòu jiànmiàn le.",vi:"Trùng hợp thật, chúng ta lại gặp nhau."}},
+    {hz:"说法",py:"shuōfǎ",hv:"thuyết pháp",vi:"cách nói, ý kiến",pos:"danh từ",ex:{hz:"对于这件事有几种说法。",py:"Duìyú zhè jiàn shì yǒu jǐ zhǒng shuōfǎ.",vi:"Về chuyện này có mấy cách nói."}},
+    {hz:"算",py:"suàn",hv:"toán",vi:"coi là, tính là; tính toán",pos:"động từ / phó từ",ex:{hz:"这不算一个大问题。",py:"Zhè búsuàn yí ge dà wèntí.",vi:"Đây không tính là vấn đề lớn."}},
+    {hz:"特点",py:"tèdiǎn",hv:"đặc điểm",vi:"đặc điểm",pos:"danh từ",ex:{hz:"这道菜的特点是特别辣。",py:"Zhè dào cài de tèdiǎn shì tèbié là.",vi:"Đặc điểm của món này là cực kỳ cay."}},
+    {hz:"同样",py:"tóngyàng",hv:"đồng dạng",vi:"giống nhau, như nhau; cũng",pos:"tính từ",ex:{hz:"这两个杯子同样大小。",py:"Zhè liǎng ge bēizi tóngyàng dàxiǎo.",vi:"Hai cái cốc này to như nhau."}},
+    {hz:"细",py:"xì",hv:"tế",vi:"mảnh, nhỏ; tỉ mỉ",pos:"tính từ",ex:{hz:"她的头发很细。",py:"Tā de tóufa hěn xì.",vi:"Tóc cô ấy rất mảnh."}},
+    {hz:"相比",py:"xiāngbǐ",hv:"tương tỷ",vi:"so với, so sánh",pos:"động từ",note:"Hay gặp: <b>和 / 与……相比</b>.",ex:{hz:"和去年相比，今年更忙。",py:"Hé qùnián xiāngbǐ, jīnnián gèng máng.",vi:"So với năm ngoái, năm nay bận hơn."}},
+    {hz:"想法",py:"xiǎngfǎ",hv:"tưởng pháp",vi:"suy nghĩ, ý tưởng",pos:"danh từ",ex:{hz:"他有很多新的想法。",py:"Tā yǒu hěn duō xīn de xiǎngfǎ.",vi:"Anh ấy có rất nhiều ý tưởng mới."}},
+    {hz:"性",py:"xìng",hv:"tính",vi:"(hậu tố) tính, -tính",pos:"hậu tố",ex:{hz:"这个说法有一定的科学性。",py:"Zhège shuōfǎ yǒu yídìng de kēxuéxìng.",vi:"Cách nói này có tính khoa học nhất định."}},
+    {hz:"有效",py:"yǒuxiào",hv:"hữu hiệu",vi:"có hiệu quả, có hiệu lực",pos:"động từ",ex:{hz:"这个方法很有效。",py:"Zhège fāngfǎ hěn yǒuxiào.",vi:"Phương pháp này rất hiệu quả."}},
+    {hz:"证明",py:"zhèngmíng",hv:"chứng minh",vi:"chứng minh; giấy chứng nhận",pos:"động từ / danh từ",ex:{hz:"成绩证明了他的努力。",py:"Chéngjì zhèngmíngle tā de nǔlì.",vi:"Thành tích đã chứng minh sự nỗ lực của anh ấy."}},
+    {hz:"之中",py:"zhīzhōng",hv:"chi trung",vi:"trong, trong số",pos:"danh từ",ex:{hz:"这些问题之中有一个最严重。",py:"Zhèxiē wèntí zhīzhōng yǒu yí ge zuì yánzhòng.",vi:"Trong những vấn đề này có một vấn đề nghiêm trọng nhất."}},
+    {hz:"做法",py:"zuòfǎ",hv:"tố pháp",vi:"cách làm",pos:"danh từ",ex:{hz:"他的做法值得学习。",py:"Tā de zuòfǎ zhídé xuéxí.",vi:"Cách làm của anh ấy đáng để học hỏi."}}
+  ]
+},
+{
+  id:121, v3:21, title:"副词与连词", pinyin:"Fùcí yǔ liáncí", vi:"Phó từ & liên từ", gram:[], read:[],
+  vocab:[
+    {hz:"按",py:"àn",hv:"án",vi:"theo, dựa theo; ấn, bấm",pos:"động từ / giới từ",ex:{hz:"大家按顺序排队买票。",py:"Dàjiā àn shùnxù páiduì mǎipiào.",vi:"Mọi người xếp hàng mua vé theo thứ tự."}},
+    {hz:"便于",py:"biànyú",hv:"tiện vu",vi:"tiện cho, dễ cho việc",pos:"động từ",ex:{hz:"这个方法便于使用。",py:"Zhège fāngfǎ biànyú shǐyòng.",vi:"Phương pháp này rất tiện sử dụng."}},
+    {hz:"不断",py:"búduàn",hv:"bất đoạn",vi:"không ngừng, liên tục",pos:"động từ / phó từ",ex:{hz:"他不断地问问题。",py:"Tā búduàn de wèn wèntí.",vi:"Anh ấy không ngừng đặt câu hỏi."}},
+    {hz:"不光",py:"bùguāng",hv:"bất quang",vi:"không chỉ, không những (khẩu ngữ)",pos:"phó từ / liên từ",note:"Gần nghĩa <b>不仅</b>, nhưng thiên về khẩu ngữ.",ex:{hz:"他不光会开车，还会修车。",py:"Tā bùguāng huì kāichē, hái huì xiūchē.",vi:"Anh ấy không chỉ biết lái xe mà còn biết sửa xe."}},
+    {hz:"不论",py:"búlùn",hv:"bất luận",vi:"bất kể, cho dù",pos:"liên từ",note:"Đi với <b>都 / 也</b>; giống <b>无论</b>.",ex:{hz:"不论天气怎样，他都跑步。",py:"Búlùn tiānqì zěnyàng, tā dōu pǎobù.",vi:"Bất kể thời tiết thế nào, anh ấy đều chạy bộ."}},
+    {hz:"不如",py:"bùrú",hv:"bất như",vi:"không bằng; chi bằng",pos:"động từ",ex:{hz:"走路不如骑车快。",py:"Zǒulù bùrú qíchē kuài.",vi:"Đi bộ không nhanh bằng đi xe đạp."}},
+    {hz:"差点儿",py:"chàdiǎnr",hv:"sai điểm nhi",vi:"suýt nữa, suýt chút nữa",pos:"tính từ / phó từ",ex:{hz:"我差点儿忘了这个事。",py:"Wǒ chàdiǎnr wàngle zhège shì.",vi:"Tôi suýt quên mất chuyện này."}},
+    {hz:"多么",py:"duōme",hv:"đa ma",vi:"biết bao, xiết bao",pos:"phó từ",ex:{hz:"这里的风景多么美啊！",py:"Zhèlǐ de fēngjǐng duōme měi a!",vi:"Phong cảnh ở đây đẹp biết bao!"}},
+    {hz:"而",py:"ér",hv:"nhi",vi:"mà, nhưng, còn",pos:"liên từ",ex:{hz:"他不是不喜欢，而是太忙。",py:"Tā bú shì bù xǐhuan, ér shì tài máng.",vi:"Không phải anh ấy không thích, mà là quá bận."}},
+    {hz:"赶紧",py:"gǎnjǐn",hv:"cản khẩn",vi:"nhanh chóng, khẩn trương",pos:"phó từ",ex:{hz:"快下雨了，赶紧回家。",py:"Kuài xià yǔ le, gǎnjǐn huí jiā.",vi:"Sắp mưa rồi, khẩn trương về nhà đi."}},
+    {hz:"更加",py:"gèngjiā",hv:"cánh gia",vi:"càng, càng thêm",pos:"phó từ",ex:{hz:"今天天气更加冷了。",py:"Jīntiān tiānqì gèngjiā lěng le.",vi:"Hôm nay thời tiết càng lạnh hơn."}},
+    {hz:"好好",py:"hǎohǎo",hv:"hảo hảo",vi:"cẩn thận, tử tế, cho tốt",pos:"tính từ / phó từ",ex:{hz:"你要好好复习功课。",py:"Nǐ yào hǎohǎo fùxí gōngkè.",vi:"Con phải ôn bài cho tốt."}},
+    {hz:"忽然",py:"hūrán",hv:"hốt nhiên",vi:"bỗng nhiên, đột nhiên",pos:"phó từ",ex:{hz:"天忽然下起雨来。",py:"Tiān hūrán xià qǐ yǔ lái.",vi:"Trời bỗng nhiên đổ mưa."}},
+    {hz:"基本上",py:"jīběnshàng",hv:"cơ bản thượng",vi:"về cơ bản, nhìn chung",pos:"phó từ",ex:{hz:"他的汉语基本上很好。",py:"Tā de Hànyǔ jīběnshàng hěn hǎo.",vi:"Tiếng Trung của anh ấy về cơ bản là tốt."}},
+    {hz:"将要",py:"jiāngyào",hv:"tương yếu",vi:"sắp sửa, sắp",pos:"phó từ",ex:{hz:"火车将要出发了。",py:"Huǒchē jiāngyào chūfā le.",vi:"Tàu hỏa sắp khởi hành rồi."}},
+    {hz:"仅仅",py:"jǐnjǐn",hv:"cận cận",vi:"chỉ, chỉ là (nhấn mạnh)",pos:"phó từ",ex:{hz:"这仅仅是一个开始。",py:"Zhè jǐnjǐn shì yí ge kāishǐ.",vi:"Đây chỉ mới là sự khởi đầu."}},
+    {hz:"就是",py:"jiùshì",hv:"tựu thị",vi:"chính là; dù cho",pos:"trợ từ / phó từ / liên từ",ex:{hz:"这就是我说的那本书。",py:"Zhè jiùshì wǒ shuō de nà běn shū.",vi:"Đây chính là cuốn sách tôi nói."}},
+    {hz:"老是",py:"lǎoshì",hv:"lão thị",vi:"cứ, luôn luôn (thường mang ý chê)",pos:"phó từ",ex:{hz:"他上课老是迟到。",py:"Tā shàngkè lǎoshì chídào.",vi:"Bạn ấy đi học cứ đến muộn."}},
+    {hz:"全都",py:"quándōu",hv:"toàn đô",vi:"tất cả đều",pos:"phó từ",ex:{hz:"同学们全都到了。",py:"Tóngxuémen quándōu dào le.",vi:"Các bạn học đều đã đến đủ."}},
+    {hz:"仍",py:"réng",hv:"nhưng",vi:"vẫn",pos:"phó từ",ex:{hz:"他病好了，仍坚持锻炼。",py:"Tā bìng hǎo le, réng jiānchí duànliàn.",vi:"Anh ấy khỏi bệnh rồi, vẫn kiên trì rèn luyện."}},
+    {hz:"实际上",py:"shíjìshàng",hv:"thực tế thượng",vi:"trên thực tế, thực ra",pos:"phó từ",ex:{hz:"实际上他很会做饭。",py:"Shíjìshàng tā hěn huì zuòfàn.",vi:"Thực ra anh ấy nấu ăn rất giỏi."}},
+    {hz:"已",py:"yǐ",hv:"dĩ",vi:"đã (văn viết)",pos:"phó từ",note:"Dạng viết của <b>已经</b>. Phân biệt mặt chữ <b>已</b> (yǐ, đã) và <b>己</b> (jǐ, tự mình).",ex:{hz:"会议已结束，大家回家。",py:"Huìyì yǐ jiéshù, dàjiā huí jiā.",vi:"Cuộc họp đã kết thúc, mọi người về nhà."}},
+    {hz:"再次",py:"zàicì",hv:"tái thứ",vi:"lại một lần nữa",pos:"phó từ",ex:{hz:"他再次问了这个词的意思。",py:"Tā zàicì wènle zhège cí de yìsi.",vi:"Bạn ấy lại hỏi nghĩa của từ này một lần nữa."}},
+    {hz:"再说",py:"zàishuō",hv:"tái thuyết",vi:"để sau hãy nói; hơn nữa",pos:"động từ / liên từ",ex:{hz:"这个问题明天再说。",py:"Zhège wèntí míngtiān zàishuō.",vi:"Vấn đề này để mai hãy nói."}}
+  ]
+},
+{
+  id:122, v3:22, title:"代词与书面语", pinyin:"Dàicí yǔ shūmiànyǔ", vi:"Đại từ & từ văn viết", gram:[], read:[],
+  vocab:[
+    {hz:"不必",py:"búbì",hv:"bất tất",vi:"không cần, không nhất thiết",pos:"phó từ",ex:{hz:"你不必担心，我很好。",py:"Nǐ búbì dānxīn, wǒ hěn hǎo.",vi:"Bạn không cần lo, tôi rất ổn."}},
+    {hz:"不便",py:"búbiàn",hv:"bất tiện",vi:"bất tiện, không tiện",pos:"tính từ / động từ",ex:{hz:"今天不便多说。",py:"Jīntiān búbiàn duō shuō.",vi:"Hôm nay không tiện nói nhiều."}},
+    {hz:"此",py:"cǐ",hv:"thử",vi:"này, đây (văn viết)",pos:"đại từ",ex:{hz:"此人我不认识。",py:"Cǐ rén wǒ bú rènshi.",vi:"Người này tôi không quen."}},
+    {hz:"此次",py:"cǐ cì",hv:"thử thứ",vi:"lần này (văn viết)",pos:"cụm từ",ex:{hz:"此次考试很难。",py:"Cǐcì kǎoshì hěn nán.",vi:"Kỳ thi lần này rất khó."}},
+    {hz:"此外",py:"cǐwài",hv:"thử ngoại",vi:"ngoài ra",pos:"liên từ",ex:{hz:"此外，我还学习数学。",py:"Cǐwài, wǒ hái xuéxí shùxué.",vi:"Ngoài ra, tôi còn học toán."}},
+    {hz:"从此",py:"cóngcǐ",hv:"tòng thử",vi:"từ đó, kể từ đó",pos:"phó từ",ex:{hz:"从此他努力学习。",py:"Cóngcǐ tā nǔlì xuéxí.",vi:"Từ đó anh ấy chăm chỉ học tập."}},
+    {hz:"从中",py:"cóngzhōng",hv:"tòng trung",vi:"từ trong đó",pos:"phó từ",ex:{hz:"同学们从中学会了很多。",py:"Tóngxuémen cóngzhōng xuéhuìle hěn duō.",vi:"Các bạn học được rất nhiều từ đó."}},
+    {hz:"对方",py:"duìfāng",hv:"đối phương",vi:"đối phương, phía bên kia",pos:"danh từ",ex:{hz:"请留下对方的电话号码。",py:"Qǐng liúxià duìfāng de diànhuà hàomǎ.",vi:"Vui lòng để lại số điện thoại của đối phương."}},
+    {hz:"法",py:"fǎ",hv:"pháp",vi:"cách, phương pháp (đứng sau động từ); luật",pos:"danh từ",ex:{hz:"这个字有两种写法。",py:"Zhège zì yǒu liǎng zhǒng xiěfǎ.",vi:"Chữ này có hai cách viết."}},
+    {hz:"各",py:"gè",hv:"các",vi:"các, mỗi",pos:"đại từ / phó từ",ex:{hz:"各地的人都说汉语。",py:"Gèdì de rén dōu shuō Hànyǔ.",vi:"Người ở các nơi đều nói tiếng Trung."}},
+    {hz:"将",py:"jiāng",hv:"tương",vi:"sẽ, sắp",pos:"giới từ / phó từ",ex:{hz:"他将要来中国留学。",py:"Tā jiāngyào lái Zhōngguó liúxué.",vi:"Anh ấy sắp đến Trung Quốc du học."}},
+    {hz:"叫作",py:"jiàozuò",hv:"khiếu tác",vi:"gọi là",pos:"động từ",ex:{hz:"这种茶叫作绿茶。",py:"Zhè zhǒng chá jiàozuò lǜchá.",vi:"Loại trà này gọi là trà xanh."}},
+    {hz:"另",py:"lìng",hv:"lánh",vi:"khác, ngoài ra",pos:"đại từ / phó từ",ex:{hz:"这个问题我们另找时间讨论。",py:"Zhège wèntí wǒmen lìng zhǎo shíjiān tǎolùn.",vi:"Vấn đề này chúng ta tìm thời gian khác thảo luận."}},
+    {hz:"能否",py:"néng fǒu",hv:"năng phủ",vi:"có thể … hay không",pos:"cụm từ",ex:{hz:"你能否帮我拿一下行李？",py:"Nǐ néngfǒu bāng wǒ ná yíxià xíngli?",vi:"Bạn có thể giúp tôi cầm hành lý một chút được không?"}},
+    {hz:"能够",py:"nénggòu",hv:"năng cú",vi:"có thể, có khả năng",pos:"động từ",ex:{hz:"他能够自己完成作业。",py:"Tā nénggòu zìjǐ wánchéng zuòyè.",vi:"Bạn ấy có thể tự mình hoàn thành bài tập."}},
+    {hz:"所有",py:"suǒyǒu",hv:"sở hữu",vi:"tất cả, toàn bộ",pos:"tính từ / động từ / danh từ",ex:{hz:"所有的学生都来上课了。",py:"Suǒyǒu de xuéshēng dōu lái shàngkè le.",vi:"Tất cả học sinh đều đã đến học."}},
+    {hz:"为",py:"wéi",hv:"vi",vi:"là, làm",pos:"động từ",note:"Đọc <b>wéi</b> = là, làm (văn viết); đọc <b>wèi</b> = vì, cho (为你).",ex:{hz:"一共为三百元。",py:"Yígòng wéi sānbǎi yuán.",vi:"Tổng cộng là ba trăm tệ."}},
+    {hz:"无",py:"wú",hv:"vô",vi:"không, không có (văn viết)",pos:"động từ",ex:{hz:"他的答案无人反对。",py:"Tā de dá'àn wúrén fǎnduì.",vi:"Câu trả lời của anh ấy không ai phản đối."}},
+    {hz:"相互",py:"xiānghù",hv:"tương hỗ",vi:"lẫn nhau, với nhau",pos:"phó từ",ex:{hz:"同学们相互学习。",py:"Tóngxuémen xiānghù xuéxí.",vi:"Các bạn học hỏi lẫn nhau."}},
+    {hz:"用于",py:"yòngyú",hv:"dụng vu",vi:"dùng cho, dùng vào (văn viết)",pos:"động từ",ex:{hz:"这笔钱用于学生奖学金。",py:"Zhè bǐ qián yòngyú xuéshēng jiǎngxuéjīn.",vi:"Khoản tiền này dùng cho học bổng sinh viên."}},
+    {hz:"者",py:"zhě",hv:"giả",vi:"(hậu tố) người, kẻ",pos:"trợ từ",ex:{hz:"活动的参加者都很高兴。",py:"Huódòng de cānjiāzhě dōu hěn gāoxìng.",vi:"Những người tham gia hoạt động đều rất vui."}},
+    {hz:"自",py:"zì",hv:"tự",vi:"từ (văn viết)",pos:"giới từ",ex:{hz:"这趟火车自北京出发。",py:"Zhè tàng huǒchē zì Běijīng chūfā.",vi:"Chuyến tàu này xuất phát từ Bắc Kinh."}},
+    {hz:"作为",py:"zuòwéi",hv:"tác vi",vi:"với tư cách là; làm, coi như",pos:"động từ / giới từ",ex:{hz:"作为学生，我们要努力学习。",py:"Zuòwéi xuéshēng, wǒmen yào nǔlì xuéxí.",vi:"Là học sinh, chúng ta phải chăm chỉ học tập."}}
+  ]
+}
+);
+const lname=l=>l.v3?`3.0 · Phần ${l.v3}`:`Bài ${l.id}`;
+
 /* ================= TIỆN ÍCH ================= */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -3856,12 +4470,12 @@ function say(t){
 function shuffled(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[b[i],b[j]]=[b[j],b[i]];}return b;}
 
 /* ================= TRẠNG THÁI ================= */
-let L=LESSONS[LESSONS.length-1];      // bài đang chọn (mặc định bài mới nhất)
+let L=LESSONS.filter(l=>!l.v3).pop();      // bài đang chọn (mặc định bài mới nhất của giáo trình)
 let order=[], pos=0;   // thẻ từ vựng
 
 /* ---- chọn bài ---- */
-$('#lessonpick').innerHTML=[['Tập 1',l=>l.id<=10],['Tập 2',l=>l.id>10]].map(([name,f])=>
-  `<div class="vol"><b>${name}</b>${LESSONS.filter(f).map(l=>`<button data-id="${l.id}">Bài ${l.id}</button>`).join('')}</div>`).join('');
+$('#lessonpick').innerHTML=[['Tập 1',l=>l.id<=10],['Tập 2',l=>l.id>10&&!l.v3],['HSK 3.0',l=>l.v3]].map(([name,f])=>
+  `<div class="vol"><b>${name}</b>${LESSONS.filter(f).map(l=>`<button data-id="${l.id}"${l.v3?` aria-label="HSK 3.0 phần ${l.v3}: ${esc(l.vi)}"`:''}>${l.v3||'Bài '+l.id}</button>`).join('')}</div>`).join('');
 $('#lessonpick').onclick=e=>{const b=e.target.closest('button');if(!b)return;setLesson(+b.dataset.id);};
 
 /* ---- tabs ---- */
@@ -3876,8 +4490,11 @@ syncHdr(); new ResizeObserver(syncHdr).observe($('header'));
 
 let curTab=0, tabPos={};   // tabPos: vị trí cuộn đã đọc tới của từng phần (xoá khi đổi bài)
 const secTop=()=>$('main').getBoundingClientRect().top+scrollY-hdrH()-$('#tabs').offsetHeight;
+// Phần từ HSK 3.0 chỉ có Từ vựng và Kiểm tra: bỏ qua các phần không có nội dung
+const tabOn=i=>TABS[i]&&(i!==1||L.gram.length>0)&&(i!==2||L.read.length>0);
+const nextTab=(i,d)=>{do i+=d;while(TABS[i]&&!tabOn(i));return i;};
 function goTab(i){
-  if(i<0||i>=TABS.length||i===curTab) return;
+  if(!tabOn(i)||i===curTab) return;
   const top=secTop();
   // Nhớ chỗ đang đọc của phần cũ (chỉ khi đã cuộn qua thanh chọn phần)
   if(scrollY>top) tabPos[curTab]=scrollY; else delete tabPos[curTab];
@@ -3893,11 +4510,16 @@ $('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;goTab(TAB
 // Nút chuyển phần ở cuối mỗi phần
 TABS.forEach(([id],i)=>{
   const d=document.createElement('div');d.className='secnav';
-  d.innerHTML=(i>0?`<button data-go="${i-1}">← ${TABS[i-1][1]}</button>`:'')+
-              (i<TABS.length-1?`<button class="next" data-go="${i+1}">${TABS[i+1][1]} →</button>`:'');
   const h=document.createElement('div');h.className='swipe-hint';h.textContent='Mẹo: vuốt sang trái / phải để chuyển phần';
   $('#'+id).append(d,h);
 });
+function syncTabs(){
+  $$('#tabs button').forEach((b,i)=>b.hidden=!tabOn(i));
+  TABS.forEach(([id],i)=>{const p=nextTab(i,-1), n=nextTab(i,1);
+    $('#'+id+' .secnav').innerHTML=(TABS[p]?`<button data-go="${p}">← ${TABS[p][1]}</button>`:'')+
+      (TABS[n]?`<button class="next" data-go="${n}">${TABS[n][1]} →</button>`:'');});
+  if(!tabOn(curTab)) goTab(0);
+}
 $('main').addEventListener('click',e=>{const b=e.target.closest('.secnav button');if(b)goTab(+b.dataset.go);});
 
 // Vuốt ngang trên điện thoại để chuyển phần (bỏ qua thẻ từ và bảng cuộn ngang)
@@ -3909,21 +4531,22 @@ $('main').addEventListener('touchstart',e=>{
 $('main').addEventListener('touchend',e=>{
   if(sx===null)return;
   const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy; sx=null;
-  if(Math.abs(dx)>70&&Math.abs(dy)<Math.abs(dx)*.5) goTab(curTab+(dx<0?1:-1));
+  if(Math.abs(dx)>70&&Math.abs(dy)<Math.abs(dx)*.5) goTab(nextTab(curTab,dx<0?1:-1));
 },{passive:true});
 
 function setLesson(id){
-  L=LESSONS.find(l=>l.id===id);
+  const was=L; L=LESSONS.find(l=>l.id===id);
+  if(!was.v3!==!L.v3) reviewRange(L.v3);
   $$('#lessonpick button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.id===id));
   $('#hTitle').textContent=L.title;
-  $('#hVi').textContent=`${L.pinyin} · ${L.vi}`;
+  $('#hVi').textContent=`${L.pinyin} · ${L.vi}`+(L.v3?` — Từ mới HSK 3.0, phần ${L.v3}`:'');
   $('#hStats').innerHTML=[
     ['📗',L.vocab.length,'từ mới'],
     ['📐',L.gram.length,'điểm ngữ pháp'],
     ['📖',L.read.length,'bài đọc'],
     ['✅',L.read.reduce((s,r)=>s+r.quiz.length,0)+15,'câu luyện tập']
-  ].map(([i,n,l])=>`<div class="stat"><div style="font-size:19px">${i}</div><div><div class="n">${n}</div><div class="l">${l}</div></div></div>`).join('');
-  tabPos={};
+  ].filter(x=>x[1]).map(([i,n,l])=>`<div class="stat"><div style="font-size:19px">${i}</div><div><div class="n">${n}</div><div class="l">${l}</div></div></div>`).join('');
+  tabPos={}; syncTabs();
   setDeck(L.vocab.map(w=>({w,l:L})),null);drawList($('#q').value);drawGram();drawRead();buildTest();
   syncStats();
 }
@@ -3950,7 +4573,7 @@ function syncStats(){
   const n=$('#hStats .stat .l');
   if(n) n.textContent=`từ mới · đã thuộc ${knownIn(L)}`;
   $$('#lessonpick button').forEach(b=>{const l=LESSONS.find(x=>x.id===+b.dataset.id);
-    b.title=`Đã thuộc ${knownIn(l)}/${l.vocab.length} từ`;});
+    b.title=(l.v3?l.vi+' · ':'')+`Đã thuộc ${knownIn(l)}/${l.vocab.length} từ`;});
 }
 
 /* ================= THẺ TỪ VỰNG ================= */
@@ -3960,7 +4583,7 @@ function setDeck(items,rv){
   deck=items; review=rv; order=deck.map((_,i)=>i); pos=0;
   if(rv&&rv.shuf) order=shuffled(order);
   $('#reviewBar').hidden=!rv;
-  if(rv) $('#rLabel').textContent=`Đang ôn Bài ${rv.from}–${rv.to} · ${{all:'tất cả',todo:'chưa thuộc',known:'đã thuộc'}[rv.f]} · ${deck.length} từ`;
+  if(rv) $('#rLabel').textContent=`Đang ôn ${lname(LESSONS.find(l=>l.id===rv.from))} → ${lname(LESSONS.find(l=>l.id===rv.to))} · ${{all:'tất cả',todo:'chưa thuộc',known:'đã thuộc'}[rv.f]} · ${deck.length} từ`;
   drawCard(); if(L) drawList($('#q').value);
 }
 const cur=()=>deck[order[pos]];
@@ -3973,7 +4596,7 @@ function drawCard(){
   const {w,l}=cur();
   $('#card').classList.remove('flipped');
   $('#fHz').textContent=w.hz; $('#fPos').textContent=w.pos;
-  $('#fIdx').textContent=$('#bIdx').textContent=`${pos+1}/${order.length}`+(review?` · Bài ${l.id}`:'');
+  $('#fIdx').textContent=$('#bIdx').textContent=`${pos+1}/${order.length}`+(review?` · ${lname(l)}`:'');
   const k=isKnown(l,w);
   $('#mark').setAttribute('aria-pressed',k); $('#mark').textContent=k?'✓ Đã thuộc':'☆ Đánh dấu đã thuộc';
   const inDeck=deck.filter(x=>isKnown(x.l,x.w)).length;
@@ -3997,9 +4620,13 @@ $('#shuffle').onclick=()=>{order=shuffled(order);pos=0;drawCard();};
 $('#reset').onclick=()=>{order=deck.map((_,i)=>i);pos=0;drawCard();};
 
 /* ---- Ôn nhiều bài: chọn Bài X → Bài Y, lọc theo đã/chưa thuộc ---- */
-const opts=LESSONS.map(l=>`<option value="${l.id}">Bài ${l.id}</option>`).join('');
+const opts=LESSONS.map(l=>`<option value="${l.id}">${lname(l)}</option>`).join('');
 $('#rFrom').innerHTML=$('#rTo').innerHTML=opts;
-$('#rFrom').value=LESSONS[0].id; $('#rTo').value=LESSONS[9]?LESSONS[9].id:LESSONS[LESSONS.length-1].id;
+// Khoảng ôn mặc định theo nhóm đang học: giáo trình hoặc HSK 3.0
+function reviewRange(v3){const g=LESSONS.filter(l=>!l.v3===!v3);
+  $('#rFrom').value=g[0].id; $('#rTo').value=g[Math.min(9,g.length-1)].id;
+  if(!$('#reviewPanel').hidden) syncRCount();}
+reviewRange(L.v3);
 let rF='todo';
 function reviewItems(){
   let a=+$('#rFrom').value,b=+$('#rTo').value; if(a>b)[a,b]=[b,a];
@@ -4028,10 +4655,10 @@ function drawList(kw=''){
   const hits=src.filter(({w})=>!k||w.hz.includes(k)||bare(w.py).includes(kb)||bare(w.vi).includes(kb)||bare(w.hv||'').includes(kb));
   const nL=new Set(hits.map(h=>h.l.id)).size;
   $('#listHead').hidden=!k;
-  $('#listHead').textContent=hits.length?`Tìm thấy ${hits.length} từ trong ${nL} bài. Bấm nhãn “Bài …” để mở thẻ của từ đó.`:'';
+  $('#listHead').textContent=hits.length?`Tìm thấy ${hits.length} từ trong ${nL} bài/phần. Bấm nhãn “Bài …” hoặc “3.0 · Phần …” để mở thẻ của từ đó.`:'';
   $('#listGrid').innerHTML=hits.length?hits.map(({w,l,i})=>`<div class="item${isKnown(l,w)?' known':''}">
     <button class="say" data-hz="${esc(w.hz)}" aria-label="Nghe ${esc(w.hz)}">🔊</button>
-    ${k||review?`<button class="lsn${l===L?' cur':''}" data-l="${l.id}" data-i="${i}">Bài ${l.id}</button>`:''}
+    ${k||review?`<button class="lsn${l===L?' cur':''}" data-l="${l.id}" data-i="${i}">${lname(l)}</button>`:''}
     <div class="hz">${esc(w.hz)}</div><div class="py">${esc(w.py)}</div>${w.hv?`<div class="hv">${esc(w.hv.toUpperCase())}</div>`:''}
     <div class="vi">${esc(w.vi)}</div><div class="pos">${esc(w.pos)}</div>${w.note?`<span class="notedot" title="Có lưu ý"></span><details><summary>Lưu ý</summary><div>${w.note}</div></details>`:''}
     <button class="kmark" data-l="${l.id}" data-i="${i}">${isKnown(l,w)?'✓ Đã thuộc':'☆ Đánh dấu'}</button></div>`).join('')
@@ -4176,7 +4803,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft')step(-1);
 });
 
-setLesson(LESSONS[LESSONS.length-1].id);
+setLesson(L.id);
 </script>
 
 <!-- ================= LƯỢT TRUY CẬP (Firebase Realtime Database) ================= -->
