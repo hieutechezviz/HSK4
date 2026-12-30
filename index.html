@@ -108,6 +108,11 @@ section[hidden]{display:none}
 /* ---------- đánh dấu đã thuộc + ôn nhiều bài ---------- */
 .markrow{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
 .btn.mark{font-weight:600}
+.autorow{display:flex;gap:8px 14px;justify-content:center;align-items:center;flex-wrap:wrap;font-size:13.5px;color:var(--muted);text-align:center}
+.autorow label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.autorow select{padding:6px 9px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:inherit;font:inherit}
+.autorow #autoMsg{flex-basis:100%}
+.autorow #autoMsg[hidden]{display:none}
 .syncrow{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted);text-align:center}
 .syncrow[hidden]{display:none}
 .syncrow .btn{font-size:13px;padding:6px 12px}
@@ -306,6 +311,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 18px 30px}
         <button class="btn" id="prev">← Thẻ trước</button>
         <button class="btn solid" id="flip">Lật thẻ</button>
         <button class="btn" id="next">Thẻ sau →</button>
+      </div>
+      <div class="autorow">
+        <button class="btn amber" id="autoBtn" aria-pressed="false">▶ Tự động lật</button>
+        <label><input type="checkbox" id="autoVi"> Đọc cả nghĩa tiếng Việt</label>
+        <label>Nghỉ <select id="autoGap"><option value="1">1 giây</option><option value="2" selected>2 giây</option><option value="3">3 giây</option><option value="5">5 giây</option></select></label>
+        <span id="autoMsg" role="status" hidden></span>
       </div>
       <div class="markrow">
         <button class="btn mark" id="mark" aria-pressed="false">☆ Đánh dấu đã thuộc</button>
@@ -4458,10 +4469,12 @@ const lname=l=>l.v3?`3.0 · Phần ${l.v3}`:`Bài ${l.id}`;
 /* ================= TIỆN ÍCH ================= */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let zhVoice=null;
-function pickVoice(){const v=speechSynthesis.getVoices();zhVoice=v.find(x=>/zh[-_]CN|zh[-_]Hans|Chinese/i.test(x.lang+x.name))||null;}
+let zhVoice=null, viVoice=null, hasVoices=false;
+function pickVoice(){const v=speechSynthesis.getVoices();zhVoice=v.find(x=>/zh[-_]CN|zh[-_]Hans|Chinese/i.test(x.lang+x.name))||null;
+  viVoice=v.find(x=>/^vi([-_]|$)/i.test(x.lang))||null;hasVoices=v.length>0;}
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
 function say(t){
+  autoStop();   // bấm loa bằng tay thì dừng tự động lật để không đọc chồng nhau
   if(!('speechSynthesis' in window))return;
   speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=.82;if(zhVoice)u.voice=zhVoice;
@@ -4495,6 +4508,7 @@ const tabOn=i=>TABS[i]&&(i!==1||L.gram.length>0)&&(i!==2||L.read.length>0);
 const nextTab=(i,d)=>{do i+=d;while(TABS[i]&&!tabOn(i));return i;};
 function goTab(i){
   if(!tabOn(i)||i===curTab) return;
+  autoStop();
   const top=secTop();
   // Nhớ chỗ đang đọc của phần cũ (chỉ khi đã cuộn qua thanh chọn phần)
   if(scrollY>top) tabPos[curTab]=scrollY; else delete tabPos[curTab];
@@ -4580,6 +4594,7 @@ function syncStats(){
 // deck: danh sách {w,l} đang ôn — một bài, hoặc nhiều bài khi bật "Ôn nhiều bài"
 let deck=[], review=null;
 function setDeck(items,rv){
+  autoStop();
   deck=items; review=rv; order=deck.map((_,i)=>i); pos=0;
   if(rv&&rv.shuf) order=shuffled(order);
   $('#reviewBar').hidden=!rv;
@@ -4608,16 +4623,75 @@ function drawCard(){
   $('#pbar').style.width=((pos+1)/order.length*100)+'%';
 }
 function syncNote(){const w=cur().w;$('#wNote').hidden=!(w.note&&$('#card').classList.contains('flipped'));}
-const step=d=>{if(!order.length)return;pos=(pos+d+order.length)%order.length;drawCard();};
+const step=d=>{if(!order.length)return;pos=(pos+d+order.length)%order.length;drawCard();autoResume();};
 $('#mark').onclick=()=>{const {w,l}=cur();toggleKnown(l,w);refreshKnownUI();};
 $('#next').onclick=()=>step(1); $('#prev').onclick=()=>step(-1);
-$('#flip').onclick=()=>{$('#card').classList.toggle('flipped');syncNote();};
-$('#card').onclick=e=>{if(!e.target.closest('#fSay')){$('#card').classList.toggle('flipped');syncNote();}};
-$('#card').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#card').classList.toggle('flipped');syncNote();}
-  if(e.key==='ArrowRight')step(1); if(e.key==='ArrowLeft')step(-1);};
+$('#flip').onclick=()=>{autoStop();$('#card').classList.toggle('flipped');syncNote();};
+$('#card').onclick=e=>{if(!e.target.closest('#fSay')){autoStop();$('#card').classList.toggle('flipped');syncNote();}};
+$('#card').onkeydown=e=>{if(e.target!==$('#card'))return;
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();autoStop();$('#card').classList.toggle('flipped');syncNote();}};
 $('#fSay').onclick=e=>{e.stopPropagation();say(cur().w.hz);};
-$('#shuffle').onclick=()=>{order=shuffled(order);pos=0;drawCard();};
-$('#reset').onclick=()=>{order=deck.map((_,i)=>i);pos=0;drawCard();};
+$('#shuffle').onclick=()=>{order=shuffled(order);pos=0;drawCard();autoResume();};
+$('#reset').onclick=()=>{order=deck.map((_,i)=>i);pos=0;drawCard();autoResume();};
+
+/* ---- Tự động lật thẻ: đọc tiếng Trung → lật → (tùy chọn) đọc nghĩa tiếng Việt → thẻ sau ---- */
+const autoWait=ms=>new Promise(r=>setTimeout(r,ms));
+let autoUtter=null;   // giữ tham chiếu, nếu không Chrome có thể dọn mất và không báo đọc xong
+function autoSpeak(t,lang,voice,rate){
+  return new Promise(done=>{
+    if(!('speechSynthesis' in window))return done();
+    const u=autoUtter=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=rate;if(voice)u.voice=voice;
+    // Phòng khi trình duyệt không báo đọc xong: tự đi tiếp sau một khoảng theo độ dài chữ
+    const tm=setTimeout(done,4000+t.length*(lang==='vi-VN'?150:600));
+    u.onend=u.onerror=()=>{clearTimeout(tm);done();};
+    speechSynthesis.speak(u);
+  });
+}
+const viText=s=>s.replace(/[()]/g,', ').replace(/[;\/…]/g,', ').replace(/(\s*,\s*)+/g,', ').replace(/^, |, $/g,'');
+function autoNote(t){$('#autoMsg').textContent=t;$('#autoMsg').hidden=!t;}
+const viMissing=()=>hasVoices&&!viVoice;
+function autoCheckVi(){autoNote($('#autoVi').checked&&viMissing()?'Máy/trình duyệt này chưa có giọng đọc tiếng Việt nên sẽ chỉ hiện nghĩa. Có thể thử Microsoft Edge hoặc cài giọng tiếng Việt cho máy.':'');}
+let autoOn=false, autoId=0, wakeLock=null;
+async function autoLock(){   // giữ màn hình sáng khi đang tự động lật
+  try{const w=await navigator.wakeLock.request('screen');if(autoOn&&!wakeLock)wakeLock=w;else w.release();}catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{if(autoOn&&!document.hidden){wakeLock=null;autoLock();}});
+function autoStop(){
+  if(!autoOn)return;
+  autoOn=false;autoId++;
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+  if(wakeLock){wakeLock.release().catch(()=>{});wakeLock=null;}
+  $('#autoBtn').textContent='▶ Tự động lật';$('#autoBtn').setAttribute('aria-pressed','false');
+}
+async function autoRun(){
+  const id=++autoId, live=()=>autoOn&&id===autoId, gap=()=>autoWait($('#autoGap').value*1000);
+  if('speechSynthesis' in window&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel();
+  while(live()){
+    const {w}=cur();
+    await autoSpeak(w.hz,'zh-CN',zhVoice,.82); if(!live())return;
+    await gap(); if(!live())return;
+    $('#card').classList.add('flipped');syncNote();
+    if($('#autoVi').checked&&!viMissing()){await autoWait(400); if(!live())return;
+      await autoSpeak(viText(w.vi),'vi-VN',viVoice,1); if(!live())return;}
+    await gap(); if(!live())return;
+    if(pos>=order.length-1){autoStop();autoNote('Đã chạy hết '+order.length+' thẻ.');return;}
+    pos++;drawCard();
+  }
+}
+// Đang tự động mà người dùng chuyển thẻ, xáo thẻ: chạy tiếp từ thẻ mới
+function autoResume(){if(autoOn)autoRun();}
+$('#autoBtn').onclick=()=>{
+  if(autoOn){autoStop();return;}
+  if(!order.length)return;
+  if(pos>=order.length-1)pos=0;
+  drawCard();autoOn=true;autoCheckVi();autoLock();
+  $('#autoBtn').textContent='⏸ Dừng tự động';$('#autoBtn').setAttribute('aria-pressed','true');
+  autoRun();
+};
+try{const s=JSON.parse(localStorage.getItem('hsk4-auto')||'{}');$('#autoVi').checked=!!s.vi;if([1,2,3,5].includes(+s.gap))$('#autoGap').value=s.gap;}catch(e){}
+const autoSave=()=>{try{localStorage.setItem('hsk4-auto',JSON.stringify({vi:$('#autoVi').checked,gap:$('#autoGap').value}));}catch(e){}};
+$('#autoVi').onchange=()=>{autoSave();autoCheckVi();};
+$('#autoGap').onchange=autoSave;
 
 /* ---- Ôn nhiều bài: chọn Bài X → Bài Y, lọc theo đã/chưa thuộc ---- */
 const opts=LESSONS.map(l=>`<option value="${l.id}">${lname(l)}</option>`).join('');
@@ -4797,7 +4871,7 @@ function updateScore(){
 
 /* ---- phím tắt toàn cục ---- */
 document.addEventListener('keydown',e=>{
-  if(e.target.tagName==='INPUT')return;
+  if(/^(INPUT|SELECT)$/.test(e.target.tagName))return;
   if($('#s-vocab').hidden)return;
   if(e.key==='ArrowRight')step(1);
   if(e.key==='ArrowLeft')step(-1);
